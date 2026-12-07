@@ -198,6 +198,7 @@ const FrameworkIndicator: FC = () => {
   const [defaultNodeType, setDefaultNodeType] = useState<FrameworkNodeType>(
     FRAMEWORK_NODE_TYPE.INDICATOR,
   );
+  const [allowNodeTypeSwitch, setAllowNodeTypeSwitch] = useState(false);
   const [importModalOpen, setImportModalOpen] = useState(false);
   const pageRef = useRef<HTMLDivElement>(null);
   const [tableScrollY, setTableScrollY] = useState<number>(360);
@@ -323,6 +324,7 @@ const FrameworkIndicator: FC = () => {
     setDrawerOpen(false);
     setEditingNode(undefined);
     setDefaultParentId(undefined);
+    setAllowNodeTypeSwitch(false);
   };
 
   const handleSaveNode = async (payload: Partial<FrameworkIndicatorType>) => {
@@ -471,6 +473,7 @@ const FrameworkIndicator: FC = () => {
         editingNode={editingNode}
         defaultParentId={defaultParentId}
         defaultNodeType={defaultNodeType}
+        allowNodeTypeSwitch={allowNodeTypeSwitch}
         onCancel={closeDrawer}
         onConfirm={handleSaveNode}
       />
@@ -678,6 +681,7 @@ const FrameworkIndicator: FC = () => {
                 setEditingNode(undefined);
                 setDefaultParentId(undefined);
                 setDefaultNodeType(FRAMEWORK_NODE_TYPE.CATEGORY);
+                setAllowNodeTypeSwitch(false);
                 setDrawerOpen(true);
               }}
             >
@@ -691,6 +695,7 @@ const FrameworkIndicator: FC = () => {
                 setEditingNode(undefined);
                 setDefaultParentId(undefined);
                 setDefaultNodeType(FRAMEWORK_NODE_TYPE.INDICATOR);
+                setAllowNodeTypeSwitch(false);
                 setDrawerOpen(true);
               }}
             >
@@ -792,6 +797,7 @@ const FrameworkIndicator: FC = () => {
                         setEditingNode(undefined);
                         setDefaultParentId(record.id);
                         setDefaultNodeType(FRAMEWORK_NODE_TYPE.INDICATOR);
+                        setAllowNodeTypeSwitch(true);
                         setDrawerOpen(true);
                       }}
                     >
@@ -803,6 +809,7 @@ const FrameworkIndicator: FC = () => {
                     onClick={() => {
                       setEditingNode(record);
                       setDefaultParentId(undefined);
+                      setAllowNodeTypeSwitch(false);
                       setDrawerOpen(true);
                     }}
                   >

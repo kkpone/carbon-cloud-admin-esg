@@ -7,6 +7,7 @@ import {
   Form,
   Input,
   InputNumber,
+  Radio,
   Row,
   Select,
   Space,
@@ -57,6 +58,7 @@ type FrameworkIndicatorModalProps = {
   editingNode?: FrameworkIndicator;
   defaultParentId?: number;
   defaultNodeType?: FrameworkNodeType;
+  allowNodeTypeSwitch?: boolean;
   onCancel: () => void;
   onConfirm: (val: Partial<FrameworkIndicator>) => void | Promise<void>;
 };
@@ -124,16 +126,30 @@ const FrameworkIndicatorModal: FC<FrameworkIndicatorModalProps> = ({
   editingNode,
   defaultParentId,
   defaultNodeType = FRAMEWORK_NODE_TYPE.INDICATOR,
+  allowNodeTypeSwitch = false,
   onCancel,
   onConfirm,
 }) => {
   const [form] = Form.useForm<IndicatorFormValues>();
   const [loading, setLoading] = useState(false);
-  const activeNodeType: FrameworkNodeType =
-    editingNode?.nodeType || defaultNodeType;
+  const [selectedNodeType, setSelectedNodeType] =
+    useState<FrameworkNodeType>(defaultNodeType);
 
   const isEdit = !isNil(editingNode?.id);
+  let activeNodeType: FrameworkNodeType = defaultNodeType;
+  if (isEdit && editingNode?.nodeType) {
+    activeNodeType = editingNode.nodeType;
+  } else if (allowNodeTypeSwitch) {
+    activeNodeType = selectedNodeType;
+  }
+
   const isIndicator = activeNodeType !== FRAMEWORK_NODE_TYPE.CATEGORY;
+  let drawerTitle = `新增${isIndicator ? '指标' : '目录'}`;
+  if (isEdit) {
+    drawerTitle = `编辑${isIndicator ? '指标' : '目录'}`;
+  } else if (allowNodeTypeSwitch) {
+    drawerTitle = `新增下级${isIndicator ? '指标' : '目录'}`;
+  }
 
   const categoryOptions = useMemo(
     () => buildCategoryTreeOptions(treeData, editingNode?.id),
@@ -144,6 +160,8 @@ const FrameworkIndicatorModal: FC<FrameworkIndicatorModalProps> = ({
     if (!open) {
       return;
     }
+    const initialNodeType = editingNode?.nodeType || defaultNodeType;
+    setSelectedNodeType(initialNodeType);
     if (editingNode) {
       const extraAttrList: ExtraAttrRow[] = Object.entries(
         editingNode.extraAttrs || {},
@@ -153,7 +171,7 @@ const FrameworkIndicatorModal: FC<FrameworkIndicatorModalProps> = ({
           ? findPathByNodeId(treeData, editingNode.parentId)
           : undefined;
       form.setFieldsValue({
-        nodeType: activeNodeType,
+        nodeType: initialNodeType,
         parentIds,
         number: editingNode.number,
         name: editingNode.name,
@@ -173,7 +191,7 @@ const FrameworkIndicatorModal: FC<FrameworkIndicatorModalProps> = ({
       ? findPathByNodeId(treeData, defaultParentId)
       : undefined;
     form.setFieldsValue({
-      nodeType: activeNodeType,
+      nodeType: initialNodeType,
       parentIds: defaultParentIds,
       number: '',
       name: '',
@@ -187,7 +205,7 @@ const FrameworkIndicatorModal: FC<FrameworkIndicatorModalProps> = ({
       orderNum: 1,
       extraAttrList: [],
     });
-  }, [open, editingNode, defaultParentId, activeNodeType, treeData, form]);
+  }, [open, editingNode, defaultParentId, defaultNodeType, treeData, form]);
 
   const handleSubmit = async () => {
     const values = await form.validateFields();
@@ -230,11 +248,7 @@ const FrameworkIndicatorModal: FC<FrameworkIndicatorModalProps> = ({
       open={open}
       width={680}
       destroyOnClose
-      title={
-        isEdit
-          ? `编辑${isIndicator ? '指标' : '目录'}`
-          : `新增${isIndicator ? '指标' : '目录'}`
-      }
+      title={drawerTitle}
       onClose={onCancel}
       extra={
         <Space>
@@ -246,6 +260,35 @@ const FrameworkIndicatorModal: FC<FrameworkIndicatorModalProps> = ({
       }
     >
       <Form form={form} layout='vertical'>
+        {!isEdit && allowNodeTypeSwitch && (
+          <Form.Item
+            name='nodeType'
+            label='下级类型'
+            rules={[{ required: true, message: '请选择下级类型' }]}
+          >
+            <Radio.Group
+              optionType='button'
+              buttonStyle='solid'
+              value={selectedNodeType}
+              onChange={e => {
+                const nextType = e.target.value as FrameworkNodeType;
+                setSelectedNodeType(nextType);
+                form.setFieldValue('nodeType', nextType);
+              }}
+              options={[
+                {
+                  label: '新增目录',
+                  value: FRAMEWORK_NODE_TYPE.CATEGORY,
+                },
+                {
+                  label: '新增指标',
+                  value: FRAMEWORK_NODE_TYPE.INDICATOR,
+                },
+              ]}
+            />
+          </Form.Item>
+        )}
+
         <Row gutter={16}>
           <Col span={12}>
             <Form.Item

@@ -137,7 +137,7 @@ export const flattenIndicatorTree = (
       rows.push({
         level1: path[0] || '未分类',
         level2: path[1] || '',
-        level3: path[2] || '',
+        level3: path.length > 2 ? path.slice(2).join(' / ') : '',
         number: node.number,
         name: node.name,
         nameEn: node.nameEn || '',
