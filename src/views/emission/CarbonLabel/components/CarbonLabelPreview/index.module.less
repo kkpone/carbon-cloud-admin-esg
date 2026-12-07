@@ -1,0 +1,561 @@
+.content {
+  .main {
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: 16px;
+    overflow-y: auto;
+    color: #343a40;
+    /* stylelint-disable-next-line font-family-no-missing-generic-family-keyword */
+    font-family: 'PingFang SC';
+    background: #f5f5f7;
+
+    .textOver {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .labelTypeMain {
+      margin-top: 16px;
+
+      .everyLabel {
+        display: flex;
+        align-items: center;
+        margin-bottom: 16px;
+        padding: 12px 16px;
+        border-top: 2px solid #ebedf0;
+        border-radius: 8px;
+
+        .title {
+          font-weight: 500;
+          font-size: 14px;
+        }
+
+        .val {
+          margin-left: 16px;
+          font-weight: 500;
+          font-size: 20px;
+        }
+      }
+
+      .everyLabelAccount {
+        background: #f7f8f9;
+
+        .val {
+          color: #3491fa;
+        }
+      }
+
+      .everyLabelReduce {
+        background: #f0fcf5;
+
+        .val {
+          color: #00ce5d;
+        }
+      }
+
+      .everyLabelOffset {
+        background: #fffbf0;
+
+        .val {
+          color: #fba93e;
+        }
+      }
+    }
+
+    .bottomDetail {
+      width: 335px;
+      margin-top: 12px;
+      padding: 0 40px;
+      color: #b5b8bb;
+      font-size: 12px;
+      line-height: 18px;
+    }
+
+    .dataMain {
+      margin-top: 12px;
+      padding: 16px;
+      background: #fff;
+      border-radius: 16px;
+
+      .title {
+        font-weight: 500;
+        font-size: 16px;
+      }
+
+      .explain {
+        margin-top: 16px;
+        padding: 16px;
+        color: #6c757d;
+        font-size: 12px;
+        background: #f5f5f7;
+        border-radius: 0 16px 16px;
+      }
+
+      .cycleMain {
+        margin-top: 24px;
+
+        &:first-child {
+          margin-top: 16px;
+        }
+
+        .titleMain {
+          display: flex;
+          justify-content: space-between;
+          font-weight: 500;
+          font-size: 14px;
+        }
+
+        .progress {
+          display: flex;
+          width: 100%;
+          height: 14px;
+          margin: 20px 0;
+          background: #f7f8f9;
+
+          .every {
+            position: relative;
+            height: 100%;
+            padding-right: 2px;
+            color: #fff;
+            font-size: 10px;
+
+            .everyRight {
+              position: absolute;
+              top: -2px;
+              right: 0;
+              width: 2px;
+              height: 18px;
+            }
+
+            .everyText {
+              position: absolute;
+            }
+          }
+
+          .old {
+            left: 0;
+            background: linear-gradient(90deg, #87bcf8 0%, #51a3ff 100%);
+
+            .everyRight {
+              background: #51a3ff;
+            }
+
+            .everyText {
+              top: -16px;
+              left: 0;
+              color: #51a3ff;
+            }
+          }
+
+          .reduce {
+            background: linear-gradient(90deg, #3dee99 0%, #41e88c 100%);
+
+            .everyRight {
+              background: #3dee99;
+            }
+
+            .everyText {
+              right: 0;
+              bottom: -16px;
+              color: #3dee99;
+            }
+          }
+
+          .offsetReduce {
+            .everyText {
+              top: -16px;
+              left: 0;
+            }
+          }
+
+          .offset {
+            background: linear-gradient(90deg, #ffdf6f 0%, #f3ca3a 100%);
+
+            .everyRight {
+              background: #f3ca3a;
+            }
+
+            .everyText {
+              right: 0;
+              bottom: -16px;
+              color: #f3ca3a;
+            }
+          }
+
+          .account {
+            background: linear-gradient(90deg, #3dee99 0%, #41e88c 100%);
+
+            .everyText {
+              right: 0;
+              bottom: -16px;
+              color: #41e88c;
+            }
+          }
+
+          .rate100 {
+            .everyText {
+              right: 0;
+              bottom: -16px;
+              left: auto;
+            }
+          }
+        }
+
+        .accountProgress {
+          margin: 8px 0;
+        }
+      }
+    }
+
+    .carbonFootprintMain {
+      position: relative;
+      width: 100%;
+      margin-top: 32px;
+      padding: 8px;
+      background: linear-gradient(180deg, #e0fde2 0%, #3fd996 100%);
+      border-radius: 12px;
+
+      .labelMain {
+        position: absolute;
+        top: -16px;
+        right: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 120px;
+        height: 120px;
+        background: #fff;
+        border-radius: 50%;
+
+        .examine {
+          position: absolute;
+          bottom: -26px;
+          left: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 100%;
+          color: #6c757d;
+          font-size: 12px;
+
+          .examineImg {
+            width: 16px;
+            height: 16px;
+            margin-right: 4px;
+          }
+        }
+
+        .labelImgMain {
+          position: relative;
+          width: 100%;
+          height: 100%;
+
+          .labelNum {
+            position: absolute;
+            top: 45px;
+            left: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 120px;
+            color: #07c160;
+            font-weight: 500;
+            font-size: 0.7vw;
+          }
+
+          .labelUnit {
+            position: absolute;
+            top: 60px;
+            left: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 120px;
+            color: #07c160;
+            font-weight: 400;
+            font-size: 0.4vw;
+          }
+
+          .labelDownIcon {
+            width: 14px;
+            height: auto;
+          }
+
+          .labelImg {
+            width: 120px;
+            height: 120px;
+          }
+
+          .circular {
+            position: absolute;
+            top: 0;
+            width: 120px;
+            height: 120px;
+            font-size: 0.3vw;
+          }
+
+          .circular path {
+            fill: none;
+          }
+
+          .circular svg {
+            display: block;
+            overflow: visible;
+          }
+        }
+
+        .labelImgMainOffset {
+          .circular {
+            left: -8px;
+            font-size: 0.22vw;
+          }
+
+          .labelImg {
+            position: absolute;
+            left: -8px;
+          }
+        }
+
+        .labelImgMainAccount {
+          .labelUnit {
+            top: 55px;
+          }
+
+          .labelNum {
+            top: 40px;
+          }
+        }
+      }
+
+      .footprintAboutMain {
+        margin-top: 24px;
+        padding: 12px;
+        background: #fff;
+        border-radius: 12px;
+
+        .offsetMain {
+          display: flex;
+          align-items: center;
+
+          .offsetIcon {
+            width: 16px;
+            height: 16px;
+            margin-right: 4px;
+          }
+
+          .offsetText {
+            color: #0cbf9f;
+            font-weight: 500;
+          }
+        }
+
+        .title {
+          font-weight: 500;
+          font-size: 12px;
+        }
+
+        .aboutContent {
+          display: flex;
+          font-size: 10px;
+
+          .every {
+            width: 100px;
+            padding: 8px;
+
+            .icon {
+              margin-bottom: 4px;
+              text-align: center;
+
+              img {
+                width: 24px;
+                height: 24px;
+              }
+            }
+
+            .iconDetail {
+              text-align: center;
+
+              .num {
+                color: #0cbf9f;
+                font-weight: 500;
+              }
+            }
+          }
+        }
+      }
+
+      .footprintMain {
+        padding: 16px 12px 0;
+
+        .footprintTitle {
+          font-weight: 500;
+          font-size: 14px;
+        }
+
+        .footprintTime {
+          margin-top: 4px;
+          color: #6c757d;
+          font-size: 10px;
+        }
+
+        .footprintUnit {
+          font-size: 12px;
+        }
+
+        .footprintNum {
+          position: relative;
+          z-index: 1;
+          max-width: 183px;
+          font-weight: 700;
+          font-size: 32px;
+
+          .footprintNumText {
+            position: relative;
+            z-index: 1;
+          }
+
+          .footprintNumBorder {
+            position: absolute;
+            bottom: 8px;
+            left: 0;
+            z-index: 0;
+            width: 100%;
+            height: 6px;
+            background: rgb(8 191 159);
+          }
+        }
+      }
+    }
+
+    .proudctTitle {
+      position: relative;
+      z-index: 1;
+      font-weight: 500;
+      font-size: 20px;
+    }
+
+    .iso14067 {
+      position: relative;
+      z-index: 1;
+      width: 100px;
+      margin-top: 8px;
+      padding: 2px 8px;
+      color: #fff;
+      font-size: 12px;
+      text-align: center;
+      background: #343a40;
+      border-radius: 100px;
+    }
+
+    .productImg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: -1;
+      width: 375px;
+      height: 375px;
+    }
+
+    .carbonIsoMain {
+      position: absolute;
+      top: 325px;
+      right: 16px;
+      left: 16px;
+      z-index: 0;
+      display: flex;
+      align-items: center;
+      padding: 6px 16px 20px;
+      color: #fff;
+      font-size: 11px;
+      background: rgb(0 0 0 / 40%);
+      border: 0.5px solid rgb(255 255 255 / 88%);
+      border-radius: 16px 16px 0 0;
+    }
+
+    .productInfo {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      margin-top: 335px;
+      padding: 16px;
+      background: #fff;
+      border-radius: 16px;
+
+      .title {
+        max-width: 260px;
+        margin-bottom: 16px;
+        font-weight: 500;
+        font-size: 14px;
+      }
+
+      .pinpai {
+        color: #999ea4;
+        font-size: 12px;
+      }
+
+      .name {
+        color: #6c757d;
+        font-size: 12px;
+      }
+    }
+  }
+}
+
+.labelImgMain {
+  position: relative;
+  width: 100%;
+  height: 100%;
+
+  .labelNum {
+    position: absolute;
+    top: 40px;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 120px;
+    color: #07c160;
+    font-weight: 500;
+    font-size: 14px;
+  }
+
+  .labelDownIcon {
+    width: 14px;
+    height: auto;
+  }
+
+  .labelImg {
+    width: 120px;
+    height: 120px;
+  }
+
+  .circular {
+    position: absolute;
+    top: 0;
+    width: 120px;
+    height: 120px;
+    font-size: 4px;
+  }
+
+  .circular path {
+    fill: none;
+  }
+
+  .circular svg {
+    display: block;
+    overflow: visible;
+  }
+}
+
+.versionChange {
+  width: fit-content;
+  padding: 2px 4px;
+  background: #ed555533;
+}
+
+.versionTextHiden {
+  text-decoration: line-through;
+}

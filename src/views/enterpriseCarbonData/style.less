@@ -1,0 +1,556 @@
+.iesg-page {
+  padding: 24px;
+  background: #f5f7fa;
+  min-height: 100%;
+
+  .iesg-toolbar {
+    margin-bottom: 20px;
+  }
+  .iesg-company-search {
+    width: 360px;
+    max-width: 100%;
+  }
+  .iesg-period-select {
+    width: 320px;
+    max-width: 100%;
+  }
+  .iesg-toolbar > .ant-space-item {
+    max-width: 100%;
+  }
+  .iesg-section {
+    margin-bottom: 20px;
+  }
+  .iesg-muted {
+    color: #7c8798;
+    font-size: 12px;
+    margin-top: 4px;
+  }
+  .iesg-company-link {
+    padding: 0;
+    height: auto;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: left;
+  }
+  .iesg-loading {
+    padding: 60px;
+    text-align: center;
+  }
+  .iesg-basic {
+    margin-top: 20px;
+  }
+  .ant-descriptions-item-content,
+  .ant-table-cell a {
+    overflow-wrap: anywhere;
+  }
+  .iesg-meta {
+    margin: 16px 0;
+  }
+  .iesg-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .ant-alert {
+    margin-bottom: 16px;
+  }
+}
+
+.iesg-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.iesg-trend {
+  margin: 20px 0;
+}
+
+@media (max-width: 768px) {
+  .iesg-page {
+    padding: 12px;
+  }
+  .iesg-toolbar {
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
+// Enterprise detail follows the reference hierarchy while keeping Ant Design controls.
+.iesg-detail-page {
+  background: #f6f7f7;
+  color: #263a34;
+
+  .iesg-company-hero {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    background: linear-gradient(110deg, #193f36, #306f5c);
+    border-radius: 8px;
+    .ant-avatar {
+      flex-shrink: 0;
+      background: #fff;
+      color: #377865;
+    }
+    h2.ant-typography {
+      margin: 0 0 16px;
+      color: #fff;
+      font-size: 24px;
+      line-height: 1.5;
+    }
+    .ant-tag {
+      margin: 0;
+      color: #e0eee7;
+      border-color: #55776a;
+      background: #305a4e;
+    }
+    .iesg-more-labels:not(:disabled):not(.ant-btn-disabled) {
+      &:hover,
+      &:focus-visible {
+        color: #fff;
+        border-color: #e0eee7;
+        background: #244f43;
+      }
+      &:active {
+        color: #fff;
+        border-color: #fff;
+        background: #193f36;
+      }
+      &:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 2px;
+      }
+    }
+  }
+  .iesg-hero-content {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .iesg-detail-return {
+    flex-shrink: 0;
+    align-self: flex-start;
+  }
+  .iesg-dimension-tabs .ant-tabs-tab-btn {
+    width: 100%;
+  }
+  .iesg-dimension-label > .iesg-nav-chevron {
+    margin-left: auto;
+    font-size: 15px;
+  }
+  .iesg-company-profile {
+    border-color: #e6eae8;
+    .ant-card-body {
+      padding: 18px 24px 8px;
+    }
+    .iesg-basic {
+      margin-top: 0;
+    }
+    .ant-descriptions-item-label {
+      color: #7e8883;
+      white-space: nowrap;
+    }
+    .ant-descriptions-item-content {
+      color: #34423d;
+    }
+    .ant-descriptions-item {
+      padding-bottom: 10px;
+    }
+    .iesg-text {
+      margin-bottom: 0;
+    }
+  }
+  .iesg-data-notes {
+    border-top: 1px solid #edf0ee;
+    margin-top: 4px;
+    .ant-collapse-header {
+      font-size: 12px;
+      padding-left: 0;
+      color: #77827c;
+    }
+    .ant-collapse-content-box {
+      padding-left: 0;
+    }
+  }
+  .iesg-dimension-tabs {
+    overflow: visible;
+    align-items: flex-start;
+    > .ant-tabs-nav {
+      background: #fff;
+      border: 1px solid #e6eae8;
+      border-radius: 8px;
+      padding: 12px;
+      flex-shrink: 0;
+      &::before {
+        border: 0;
+      }
+      .ant-tabs-ink-bar {
+        display: none;
+      }
+      .ant-tabs-tab {
+        margin: 0;
+        padding: 18px 14px;
+        border-radius: 6px;
+        text-align: left;
+      }
+      .ant-tabs-tab-active {
+        background: #edf6f2;
+      }
+      .ant-tabs-tab-active .ant-tabs-tab-btn {
+        color: #39866c;
+        text-shadow: none;
+      }
+      .ant-tabs-tab-btn {
+        color: #52635a;
+        white-space: normal;
+      }
+    }
+    > .ant-tabs-content-holder {
+      min-width: 0;
+      width: 100%;
+      border: 0;
+    }
+    > .ant-tabs-content-holder > .ant-tabs-content > .ant-tabs-tabpane {
+      padding: 0;
+    }
+    &.ant-tabs-left {
+      gap: 20px;
+    }
+    &.ant-tabs-left > .ant-tabs-nav {
+      width: 224px;
+      position: sticky;
+      top: 20px;
+    }
+    &.ant-tabs-top {
+      display: block;
+    }
+    &.ant-tabs-top > .ant-tabs-nav .ant-tabs-nav-list {
+      width: 100%;
+    }
+    &.ant-tabs-top > .ant-tabs-nav .ant-tabs-tab {
+      flex: 1;
+    }
+  }
+  .iesg-dimension-label {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    > .anticon,
+    > .iesg-prototype-icon {
+      font-size: 18px;
+      margin-right: 0;
+    }
+    strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    small {
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+      color: #7c8982;
+    }
+  }
+  .iesg-data-panel {
+    border: 1px solid #e6eae8;
+    border-radius: 8px;
+    background: #fff;
+    overflow: hidden;
+  }
+  .iesg-panel-heading {
+    padding: 18px 24px;
+    border-bottom: 1px solid #e6eae8;
+    h3.ant-typography {
+      margin: 8px 0;
+      font-size: 24px;
+      color: #253d32;
+    }
+    .ant-typography:last-child {
+      margin-bottom: 0;
+    }
+  }
+  .iesg-eyebrow {
+    color: #438a71;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+  .iesg-panel-content {
+    padding: 24px;
+    min-width: 0;
+  }
+  .iesg-section-heading {
+    padding: 8px 0;
+    font-size: 17px;
+    h3 {
+      font-size: 18px;
+      margin: 4px 0 0;
+      color: #283f34;
+    }
+    p {
+      font-size: 12px;
+      font-weight: 400;
+      color: #87908b;
+      margin: 6px 0 0;
+    }
+    .ant-badge-count {
+      box-shadow: none;
+      background: #edf6f1;
+      color: #39866c;
+    }
+  }
+  .iesg-reports,
+  .iesg-indicator-section {
+    border-color: #e6eae8;
+    .ant-card-head {
+      padding: 0 20px;
+    }
+    .ant-card-body {
+      padding: 0;
+    }
+    .ant-table-thead > tr > th {
+      color: #738179;
+      background: #f4f8f6;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .ant-table-cell {
+      border-color: #edf0ee;
+      border-right: 1px solid #edf0ee;
+    }
+    .ant-table-tbody > tr > td {
+      padding-block: 16px;
+    }
+    .ant-table-row:nth-child(even) > td {
+      background: #f5faf8;
+    }
+    .ant-table-row:hover > td {
+      background: #f0f7f3;
+    }
+    .ant-table-cell .ant-btn-link {
+      padding-inline: 0;
+    }
+    .ant-table-pagination {
+      margin: 16px;
+    }
+  }
+  .iesg-report-note {
+    padding: 0 20px;
+    font-size: 12px;
+    margin-bottom: 16px;
+  }
+  .iesg-indicator-section .ant-table-row.iesg-category-row > td {
+    background: #f3f9f6;
+    padding: 10px 16px;
+    font-size: 13px;
+    color: #ed7b30;
+    font-weight: 600;
+  }
+  .iesg-indicator-name {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    .ant-btn {
+      flex-shrink: 0;
+      color: #3090f7;
+    }
+  }
+  .iesg-metric-value {
+    font-variant-numeric: tabular-nums;
+  }
+  .iesg-metric-pagination {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    row-gap: 12px;
+  }
+  .iesg-metric-footer {
+    padding: 16px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+  }
+  .iesg-metric-hint,
+  .iesg-section-count {
+    color: #84928b;
+    font-size: 12px;
+  }
+  .iesg-product-empty {
+    padding: 64px 16px;
+  }
+}
+.iesg-labels-popover {
+  max-width: 300px;
+}
+.iesg-contacts {
+  max-width: 320px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 767px) {
+  .iesg-detail-page {
+    .iesg-company-hero {
+      padding: 24px 18px;
+      gap: 16px;
+    }
+    .iesg-company-hero h2.ant-typography {
+      font-size: 20px;
+    }
+    .iesg-company-hero .ant-avatar {
+      width: 52px !important;
+      height: 52px !important;
+      line-height: 52px !important;
+    }
+    .iesg-company-profile .ant-card-body,
+    .iesg-panel-content {
+      padding: 16px;
+    }
+    .iesg-panel-heading {
+      padding: 20px 16px;
+    }
+    .iesg-dimension-tabs > .ant-tabs-nav {
+      padding: 6px;
+    }
+    .iesg-dimension-tabs > .ant-tabs-nav .ant-tabs-tab {
+      padding: 12px 8px;
+    }
+    .iesg-dimension-label {
+      gap: 6px;
+    }
+    .iesg-dimension-label small {
+      display: none;
+    }
+    .iesg-dimension-label strong {
+      font-size: 13px;
+    }
+    .iesg-dimension-label > .anticon,
+    .iesg-dimension-label > .iesg-prototype-icon {
+      font-size: 16px;
+    }
+    .iesg-reports .ant-card-head {
+      padding: 0 12px;
+    }
+    .iesg-section-heading p {
+      white-space: normal;
+    }
+  }
+}
+
+// Original Tabler SVGs extracted from the supplied enterprise prototype.
+.iesg-prototype-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  vertical-align: -0.125em;
+  background-color: currentColor;
+  -webkit-mask: var(--iesg-icon) center / contain no-repeat;
+  mask: var(--iesg-icon) center / contain no-repeat;
+}
+.iesg-icon-cloud {
+  --iesg-icon: url('./icons/cloud.svg');
+}
+.iesg-icon-scale {
+  --iesg-icon: url('./icons/scale.svg');
+}
+.iesg-icon-footsteps {
+  --iesg-icon: url('./icons/footsteps.svg');
+}
+.iesg-icon-chevron-right {
+  --iesg-icon: url('./icons/chevron-right.svg');
+}
+.iesg-icon-chart-bar {
+  --iesg-icon: url('./icons/chart-bar.svg');
+}
+@media (max-width: 767px) {
+  .iesg-detail-page {
+    .iesg-company-hero {
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+    .iesg-hero-content {
+      flex-basis: calc(100% - 68px);
+    }
+    .iesg-detail-return {
+      margin-left: auto;
+    }
+    .iesg-dimension-label > .iesg-nav-chevron {
+      display: none;
+    }
+  }
+}
+
+.iesg-list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+  h3.ant-typography {
+    margin-bottom: 0;
+  }
+}
+
+.iesg-detail-page {
+  .iesg-nav-title {
+    display: block;
+    padding: 4px 12px 10px;
+    font-size: 12px;
+    color: #7e8883;
+  }
+  .iesg-category-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 20px 20px;
+    margin-bottom: 0;
+  }
+  .iesg-category-navigation .ant-btn {
+    border-radius: 24px;
+    padding: 6px 20px;
+    height: auto;
+    background: #f5f6f6;
+    color: #75837c;
+  }
+  .iesg-category-navigation .ant-btn-primary {
+    background: #edf9f5;
+    color: #00a887;
+    border-color: #edf9f5;
+    box-shadow: none;
+  }
+  .iesg-indicator-esg .ant-card-head {
+    border-bottom: 0;
+    padding-top: 12px;
+    padding-bottom: 8px;
+  }
+  .iesg-reports td {
+    overflow-wrap: anywhere;
+  }
+  .iesg-company-hero .ant-avatar {
+    font-size: 20px;
+    font-weight: 600;
+  }
+}
+
+.iesg-metric-filters {
+  width: min(300px, calc(100vw - 64px));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  .ant-form-item {
+    margin-bottom: 0;
+  }
+  .ant-form-item-row {
+    flex-direction: column;
+  }
+  .ant-form-item-label {
+    text-align: left;
+    padding-bottom: 6px;
+  }
+  .ant-select {
+    width: 100%;
+  }
+}

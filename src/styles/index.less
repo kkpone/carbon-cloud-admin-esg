@@ -1,0 +1,106 @@
+@import './md.css';
+/* @import 'antd/dist/antd.less';*/
+
+body {
+  margin: 0;
+}
+
+.layout {
+  &__loading {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate3d(-50%, -50%, 0);
+  }
+}
+
+.align {
+  &--between {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  &--left {
+    display: flex;
+  }
+
+  &--right {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  &--around {
+    display: flex;
+    justify-content: space-around;
+  }
+}
+
+.vertical {
+  &--top {
+    display: flex;
+  }
+
+  &-middle {
+    display: flex;
+    align-items: center;
+  }
+
+  &-bottom {
+    display: flex;
+    align-items: flex-end;
+  }
+}
+
+// fix modal border-radius
+.ant-modal-content,
+.ant-modal-header {
+  border-radius: 6px;
+}
+
+.flex-j-b {
+  display: flex;
+  justify-content: space-between;
+}
+
+.flex-j-c {
+  display: flex;
+  justify-content: center;
+}
+
+.flex-a-c {
+  display: flex;
+  align-items: center;
+}
+
+.flex-a-s {
+  display: flex;
+  align-items: flex-start;
+}
+
+.flex-d-c {
+  display: flex;
+  flex-direction: column;
+}
+
+.ant-pro-table {
+  .ant-pro-query-filter {
+    padding: 0;
+  }
+
+  .ant-pro-table-search {
+    margin-block-end: 0;
+
+    .ant-pro-query-filter-row {
+      row-gap: 16px;
+    }
+  }
+
+  .ant-pro-table-list-toolbar-container {
+    padding-block: 8px;
+  }
+
+  .ant-pro-card-body {
+    padding-inline: 0;
+    padding-block: 0;
+  }
+}

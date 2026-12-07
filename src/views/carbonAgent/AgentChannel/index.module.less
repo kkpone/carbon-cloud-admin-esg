@@ -1,0 +1,259 @@
+.page {
+  min-height: calc(100vh - 136px);
+  margin: -16px;
+  padding: 28px;
+  color: #0f3030;
+  background: #f3f6f8;
+}
+
+.hero {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin-bottom: 8px;
+  color: #05766f;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.title {
+  margin: 0;
+  color: #102f30;
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 38px;
+}
+
+.description {
+  margin: 12px 0 0;
+  color: #6d7f85;
+  font-size: 14px;
+}
+
+.primaryButton {
+  height: 40px;
+  padding: 0 18px;
+  font-weight: 600;
+  background: #007b72;
+  border-color: #007b72;
+  border-radius: 8px;
+
+  &:hover {
+    background: #008f85 !important;
+    border-color: #008f85 !important;
+  }
+}
+
+.dashboardButton {
+  height: 40px;
+  padding: 0 18px;
+  color: #007b72;
+  font-weight: 600;
+  background: #fff;
+  border-color: #9dd8d2;
+  border-radius: 8px;
+
+  &:hover {
+    color: #008f85 !important;
+    border-color: #008f85 !important;
+  }
+}
+
+.filterPanel,
+.tablePanel {
+  padding: 18px;
+  background: #fff;
+  border: 1px solid #dfe8ea;
+  border-radius: 8px;
+}
+
+.filterPanel {
+  margin-bottom: 16px;
+}
+
+.filterBar {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.search {
+  width: 420px;
+  max-width: 100%;
+}
+
+.panelHeader {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.panelTitle {
+  margin: 0;
+  color: #102f30;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.total {
+  color: #8a9ca1;
+  white-space: nowrap;
+}
+
+.tableText {
+  width: 100%;
+  max-width: 100%;
+}
+
+.channelCode {
+  display: inline-block;
+  max-width: 100%;
+  padding: 2px 8px;
+  overflow: hidden;
+  color: #007b72;
+  font-weight: 600;
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+  background: #effaf8;
+  border: 1px solid #b8e5df;
+  border-radius: 6px;
+}
+
+.userLink {
+  padding: 0;
+  color: #007b72;
+  font-weight: 600;
+}
+
+.amountLink {
+  height: auto;
+  padding: 0;
+  color: #173b3c;
+  font-weight: 700;
+}
+
+.amount {
+  color: #173b3c;
+  font-weight: 700;
+}
+
+.actionGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tableAction {
+  padding: 0;
+  color: #006c63;
+  font-weight: 600;
+}
+
+.dangerAction {
+  color: #b95000;
+}
+
+.successAction {
+  color: #238047;
+}
+
+.statusTag {
+  font-weight: 600;
+  border: none;
+  border-radius: 14px;
+  margin-inline-end: 0;
+}
+
+.statusEnabled {
+  color: #238047;
+  background: #e9f7ed;
+}
+
+.statusDisabled {
+  color: #7b8790;
+  background: #edf2f3;
+}
+
+.emptyWrap {
+  padding: 48px 0;
+}
+
+.tipBox {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+  padding: 12px;
+  color: #35736f;
+  background: #f1fbf8;
+  border: 1px solid #bce8df;
+  border-radius: 8px;
+}
+
+.userSummary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 16px;
+  padding: 16px;
+  color: #537074;
+  background: #f8fbfb;
+  border: 1px solid #d5ece8;
+  border-radius: 8px;
+
+  strong {
+    margin-left: 6px;
+    color: #173b3c;
+  }
+}
+
+.modalToolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+.orderToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+.orderSearch {
+  width: 360px;
+  max-width: 100%;
+}
+
+.orderRange {
+  width: 380px;
+  max-width: 100%;
+}
+
+@media (max-width: 900px) {
+  .hero,
+  .filterBar,
+  .panelHeader,
+  .orderToolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search,
+  .orderSearch,
+  .orderRange {
+    width: 100%;
+  }
+}

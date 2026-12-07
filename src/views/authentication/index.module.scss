@@ -1,0 +1,185 @@
+.authcon{
+    background-color: white;
+    min-height: 82vh;
+    padding: 20px;
+    box-sizing: border-box;
+}
+.searchForm{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:0px 30px;
+    .searchbtn{
+        border-radius: 4px;
+        margin-left: 10px;
+    }
+}
+.specialColor{
+    font-family: PingFangSC-Medium;
+    font-weight: 500;
+    font-size: 20px;
+    color: #F8A231;
+}
+.ellipsis{
+    width:200px;
+    overflow : hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box; 
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+}
+.watingColor{
+    font-family: PingFangSC-Regular;
+font-weight: 400;
+font-size: 14px;
+color: #F8A231;background: rgba(248,162,49,0.06);
+border-radius: 15px;
+padding: 0 10px;
+}
+.dattiingColor{
+    font-family: PingFangSC-Regular;
+font-weight: 400;
+font-size: 14px;
+border-radius: 15px;
+padding: 0 10px;
+color: #3E96FA;background: rgba(62,150,250,0.06);
+}
+.failColor{
+    font-family: PingFangSC-Regular;
+    font-weight: 400;
+    font-size: 14px;
+    color: #ED5555;
+border-radius: 15px;
+padding: 0 10px;background: rgba(237,85,85,0.06);
+border-radius: 15px;
+}
+.AuthenticationDetailCon{
+    margin-bottom: 70px;
+    // 基本信息
+    .verification{
+        background-color: white;
+        margin-bottom: 14px;
+        padding: 20px;
+        .title{
+            font-family: PingFangSC-Medium;
+            font-weight: 500;
+            font-size: 16px;
+            color: #333333;
+            margin-bottom: 20px;
+        }
+        .listGrid{
+            display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap:20px 60px;
+        }
+        .download{
+            color: #09C199;
+            cursor: pointer;
+        }
+    .marginbottom{
+        margin-bottom: 20px;
+    }
+        .gridLable{
+            font-family: PingFangSC-Regular;
+            font-weight: 400;
+            font-size: 14px;
+            color: #888888; 
+        }
+        .Subtitle_bottom{
+            margin-top: 20px;
+        }
+        .Subtitle{
+            font-family: PingFangSC-Regular;
+font-weight: 400;
+font-size: 14px;
+margin-bottom: 20px;
+color: #333333;
+        }
+    }
+    .listflex{
+        display: flex;
+        align-items: center;
+    }
+    
+}
+.twoGrid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:10px 60px;
+    .fileFlex{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #333333;
+        height: 36px;
+        cursor: pointer;
+        padding: 8px 10px;
+        box-sizing: border-box;
+    }
+    .fileFlex_icon{
+        margin-right: 10px;
+        color: #999999;
+    }
+    .fileFlex:hover{
+background: #F7F8F9;
+    }
+    .delIon{
+        color: #666666;
+    }
+}
+.icon{
+    margin-right: 8px;
+}
+.reportTitle{
+    margin-bottom: 20px;
+}
+.auitTitle{
+    font-family: PingFangSC-Regular;
+font-weight: 400;
+font-size: 14px;
+color: #333333;
+margin-bottom: 8px;
+}
+.verification_title{
+    width:600px;
+}
+.requireColor{
+    color: #ED5555;
+    margin-right: 4px;
+}
+.sublist{
+    position: fixed;
+    bottom: 0px;
+    height: 60px;
+    width: 100vw;
+    right: 0px;
+    background-color: white;
+    margin: 0px;
+    padding-right: 20px;
+    box-shadow: 0 0 5px 0 rgba(0,0,0,0.10);
+    :global(.ant-col ant-form-item-control){
+padding: 0px;
+    }    div{
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+    height: inherit;
+    width: 100%;
+    }
+    .btnRight{
+        margin-right: 10px;
+    }
+}
+.checkRes{
+    color: #09C199;
+    cursor: pointer;
+}
+.ellipsisText{
+    white-space: normal;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    word-break: break-all;
+    width: 100%;
+}

@@ -1,0 +1,28 @@
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  line-height: 22px;
+  white-space: nowrap;
+  font-size: 13px;
+  &::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: currentColor;
+  }
+}
+.success {
+  color: #157867;
+}
+.pending {
+  color: #a36a19;
+}
+.error {
+  color: #c43e3a;
+}
+.neutral {
+  color: #717b87;
+}

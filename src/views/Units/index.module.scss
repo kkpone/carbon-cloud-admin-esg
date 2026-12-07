@@ -1,0 +1,46 @@
+.wrapper {
+  flex-flow: column;
+  display: flex;
+  flex: auto;
+  & > div {
+    background-color: #fff;
+  }
+
+  .addDict {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .select {
+    width: 178px;
+  }
+}
+
+.dictModal {
+  :global(.ant-modal-header) {
+    padding: 20px;
+    border-bottom: none;
+  }
+  :global(.ant-modal-body) {
+    padding: 0 20px 24px;
+  }
+  :global(.ant-modal-footer) {
+    border-top: none;
+    padding-top: 0;
+  }
+  :global(.ant-form-item:last-child) {
+    margin-bottom: 0;
+  }
+
+  .unitsGroup {
+    display: flex;
+
+    & > div {
+      flex: auto;
+    }
+
+    & > div + div {
+      margin-left: 12px;
+    }
+  }
+}

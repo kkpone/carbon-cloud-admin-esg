@@ -1,0 +1,37 @@
+.formilyProductTabs {
+  display: flex;
+
+  .everyTab {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 136px;
+    height: 44px;
+    margin-right: 16px;
+    color: #999ea4;
+    border: 1px solid #d2d6da;
+    border-radius: 8px;
+    cursor: pointer;
+
+    .tabIcon {
+      margin-right: 8px;
+      font-size: 16px;
+    }
+
+    .activeImg {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+    }
+  }
+
+  .activeTab {
+    color: #0cbf9f;
+    border-color: #0cbf9f;
+
+    .tabIcon {
+      color: #0cbf9f;
+    }
+  }
+}

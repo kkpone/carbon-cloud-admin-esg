@@ -1,0 +1,86 @@
+.emissionSoureLibrary {
+  margin-bottom: 60px;
+  position: relative;
+  // width: 100%;
+  overflow-x: initial;
+  overflow-y: auto;
+
+  .content {
+    position: relative;
+
+    .mainHeader {
+      .setBtn {
+        position: absolute;
+        top: 0;
+        right: 0;
+
+        .btn {
+          min-width: 70px;
+        }
+      }
+    }
+
+    /* 一级标题 */
+    .productTitle {
+      color: #343a40;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .main {
+      display: flex;
+      height: 100%;
+
+      .menuMain {
+        width: 200px;
+        height: 100%;
+        padding-right: 8px;
+
+        .menuItem {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          font-size: 14px;
+
+          .menuImgAndName {
+            display: flex;
+            align-items: center;
+
+            .menuDataImg {
+              width: 16px;
+              height: 16px;
+              margin-right: 4px;
+            }
+          }
+
+          .menuItemCount {
+            color: #b5b8bb;
+          }
+        }
+
+        :global(.ant-menu-item-selected) {
+          .menuItemCount {
+            color: #0cbf9f;
+          }
+        }
+
+        :global(.ant-menu-item-active) {
+          background: rgb(12 191 159 / 6%);
+
+          .menuItemCount {
+            color: #0cbf9f;
+          }
+        }
+
+        :global(.ant-menu) {
+          height: 100%;
+        }
+      }
+
+      .tableMain {
+        width: calc(100% - 200px);
+        height: 100%;
+      }
+    }
+  }
+}

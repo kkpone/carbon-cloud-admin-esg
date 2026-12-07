@@ -1,0 +1,56 @@
+@import '../Products/index.module.less';
+
+.wrapper {
+  margin-bottom: @GlobaFormActionsHeight;
+
+  .orgMsgWrapper {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .tableSelect {
+    width: 100%;
+  }
+
+  .tableDel {
+    color: @dangerTextColor;
+  }
+
+  .tableRow {
+    position: relative;
+
+    .addRowIcon {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      display: none;
+      color: @primary-color;
+      font-size: 18px;
+      transform: translate3d(-50%, 50%, 0);
+      cursor: pointer;
+    }
+
+    &:hover .addRowIcon {
+      display: block;
+    }
+
+    .formItem {
+      margin-bottom: 0;
+    }
+
+    :global(.ant-input-number) {
+      min-width: 200px;
+    }
+  }
+}
+
+.items {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.setOrg {
+  color: #0cbf9f;
+}

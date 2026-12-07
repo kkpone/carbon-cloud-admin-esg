@@ -1,0 +1,160 @@
+.wincon{
+    min-height: 82vh;
+    background-color: white;
+    padding: 20px;
+    box-sizing: border-box;
+    .searchfrom{
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap:00px 30px;
+    }
+    .searchfrom_btn{
+        margin-right: 10px;
+    }
+    .searchfromopera{
+
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap:00px 30px;
+    }
+    .addlist{
+        display: flex;
+        justify-content: flex-end;
+    }
+}
+.addCon{
+    width: 100%;
+    min-height: 82vh;
+    background-color: white;
+    padding: 20px;
+    box-sizing: border-box;
+    margin-bottom: 70px;
+}
+.addfromuser{
+    // width: 380px;
+    :global(.ant-col-2){
+        flex: auto;
+        max-width:96px;
+        width: 96px;
+    }
+}
+.addposition{
+    position: fixed;
+    bottom: 0px;
+    left: 0px;
+    width: 100vw;
+    background-color: white;
+    height: 60px;
+    margin-bottom: 0px;box-shadow: 0 -1px 2px 0 rgba(0,0,0,0.03);
+    div{
+        display: flex;
+        justify-content: flex-end;
+        /* align-items: center; */
+        padding: 0px;
+        height: 60px;
+        align-items: center;
+        width: 100%;
+        padding-right: 10px;
+        box-sizing: border-box;
+        button{
+            margin-left: 10px;
+            border-radius: 4px;
+        }
+    }
+}
+.permissions{
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap:00px 0px;
+    padding: 0px !important;
+    min-height: 85vh;
+    .permissions_btn{
+        display: flex;
+        justify-content: flex-end;
+        padding:20px ;
+        border-bottom: 1px solid #DDDDDD;
+        button{
+            margin-left: 10px;
+        }
+    }
+    .permissions_line{
+        border-right: 1px solid #DDDDDD;
+    }
+    .permission_tree{
+        // background-color: gray;
+        // overflow-y: scroll;
+        margin: 20px;
+    }
+    .permission_detail{
+        padding: 20px;
+       .title{
+        font-family: PingFangSC-Medium;
+        font-weight: 500;
+        font-size: 14px;
+        color: #333333;
+        letter-spacing: 0;
+       }
+       
+    }:global(.ant-form-item-label){
+        width: 90px;
+    }
+    .fromlist{
+        width: 360px;
+        margin-top: 30px;
+        .formlist_btn{    padding-top: 20px;
+           div{
+            display: flex;
+            justify-content: flex-end;
+           }
+           button{
+               border-radius: 4px;
+               width: 80px;
+               height: 34px;
+           }
+           button:nth-of-type(1){
+               margin-right: 10px;
+           }
+        }
+    }
+    .fromlistCheck{
+        width: 360px;
+        margin-top: 30px;
+        .formlist_btn{    padding-top: 20px;
+           div{
+            display: flex;
+            justify-content: flex-end;
+           }
+           button{
+               border-radius: 4px;
+               width: 80px;
+               height: 34px;
+           }
+           button:nth-of-type(1){
+               margin-right: 10px;
+           }
+        }
+        :global(.ant-form-item){
+            margin-bottom: 10px;
+        }
+    }
+}
+.deltext{
+}
+.checkGrop{
+    width: 90%;
+    :global(.ant-checkbox-wrapper){
+        // margin-bottom: 20px;
+    }
+}
+.chanagetext{
+    margin-bottom: 20px;
+    display: flex;
+    .textsub{
+        width: 70%;
+        display: block;
+        word-wrap: break-word;
+        word-break:break-all;
+
+    }
+}

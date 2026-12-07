@@ -1,0 +1,59 @@
+.radioBox {
+  height: 140px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  width: 100%;
+}
+
+.radioItem {
+
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+
+  .counts {
+    font-size: 18px;
+  }
+}
+
+.radioItemActive {
+  color: @primary-color;
+}
+
+.calculationRadioBox {
+  display: flex;
+  flex-direction: column;
+  // width: 20%;
+  flex-basis: 250px;
+  margin-right: 50px;
+  flex-shrink: 0;
+
+  padding: 0 10px;
+}
+
+.calculationRadioItem {
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.chartsBox {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.chartItem {
+  width: calc((100% - 300px) / 2);
+  height: calc(100vh   - 300px);
+  // height: 600px;
+}
+
+.chart {
+  width: 100%;
+  height: 400px;
+}

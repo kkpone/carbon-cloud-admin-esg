@@ -1,0 +1,61 @@
+.modal {
+  box-shadow: 0 4px 60px 0 rgb(0 0 0 / 8%);
+  @borderRadius: 6px;
+
+  :global(.ant-modal-header) {
+    border-bottom: none;
+    border-radius: @borderRadius;
+  }
+
+  :global(.ant-modal-title) {
+    display: flex;
+    align-items: center;
+
+    img {
+      width: 16px;
+      height: 16px;
+      margin-right: 10px;
+    }
+  }
+
+  :global(.ant-modal-body) {
+    min-height: 189px;
+  }
+
+  :global(.ant-modal-content) {
+    border-radius: @borderRadius;
+  }
+
+  :global(.ant-modal-footer) {
+    padding: 20px 24px;
+    border: none;
+
+    button {
+      margin-left: 10px !important;
+      padding: 0 20px;
+      font-size: 14px;
+      border-radius: 4px;
+    }
+
+    .ant-btn {
+      border-color: #ddd;
+    }
+  }
+}
+
+.centerModal {
+  @extend .modal;
+
+  :global(.ant-modal-footer) {
+    text-align: center;
+  }
+
+  :global(.ant-modal-body) {
+    text-align: center;
+
+    div {
+      margin-top: 10px;
+      color: @text-color;
+    }
+  }
+}

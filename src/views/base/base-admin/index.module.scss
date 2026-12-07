@@ -1,0 +1,256 @@
+.dictWrapper {
+  height: 100%;
+  flex-flow: column;
+  display: flex;
+  & > div {
+    background-color: #fff;
+  }
+  .header {
+    display: flex;
+    padding: 14px 16px;
+    align-items: center;
+    .searcher {
+      width: 200px;
+      margin-right: 20px;
+    }
+    .searchButton {
+      margin-right: 20px;
+    }
+  }
+  .tableWrapper {
+    display: flex;
+    height: 100%;
+    flex-flow: column;
+    padding: 10px 16px 16px;
+    padding-top: 0;
+
+    .addDict {
+      align-self: end;
+      padding-right: 0;
+    }
+    .table {
+      clear: both;
+      margin-top: 5px;
+    }
+  }
+}
+
+.dictModal {
+  :global(.ant-modal-header) {
+    padding: 20px;
+    border-bottom: none;
+  }
+  :global(.ant-modal-body) {
+    padding: 0 20px 24px;
+  }
+  :global(.ant-modal-footer) {
+    border-top: none;
+    padding-top: 0;
+  }
+  :global(.ant-form-item:last-child) {
+    margin-bottom: 0;
+  }
+}
+
+.organization {
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  .left_content,
+  .right_content {
+    padding: 30px;
+    box-sizing: border-box;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+    h2 {
+      font-family: 'PingFangSC-Medium';
+      font-weight: Medium;
+      font-size: 16px;
+    }
+  }
+  .Upload {
+    width: 90px;
+    height: 90px;
+    border-radius: 45px;
+    background-color: azure;
+    :global(.ant-upload-select-picture-card) {
+      width: 90px;
+      height: 90px;
+      border-radius: 45px;
+    }
+  }
+  .acf_subbtn {
+    bottom: 0;
+    left: 0;
+    z-index: 9;
+    margin-bottom: 0;
+    .acf_subbtn_list {
+      display: flex;
+      height: 70px;
+      justify-content: flex-end;
+      align-items: center;
+      border-top: 1px solid #f8f8f8;
+      padding: 24px;
+      box-sizing: border-box;
+      padding-right: 0;
+    }
+    .acf_subbtn_cancel {
+      margin-right: 20px;
+    }
+  }
+  :global(.ant-input[disabled]) {
+    color: #333333;
+    cursor: pointer;
+  }
+  :global(.ant-select-disabled) {
+    color: #333333;
+  }
+  :global(
+      .ant-select-disabled.ant-select:not(.ant-select-customize-input)
+        .ant-select-selector
+    ) {
+    color: #333333;
+    cursor: pointer;
+  }
+  :global(.ant-select-disabled .ant-select-arrow) {
+    // border: none;
+    display: none;
+  }
+  .col {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    // grid-template-rows: 0.3fr 0.3fr;
+    grid-column-gap: 30px;
+    grid-template-areas: 'a1 a2 a3' 'a1 a2 a3' 'a4 a4 a6' 'a5 a5 a6' 'a7 a7 a6' 'a8 a8 a6';
+    .oneRow {
+      grid-area: a4;
+    }
+    .oneRow1 {
+      grid-area: a5;
+    }
+    .oneRow2 {
+      grid-area: a7;
+    }
+    .oneRow3 {
+      grid-area: a7;
+    }
+  }
+  .two {
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-column-gap: 30px;
+    grid-template-areas: 'a1 a2 a3' 'a4 a4 a4';
+    .oneRow4 {
+      grid-area: a1;
+    }
+    .oneRow5 {
+      grid-area: a4;
+    }
+  }
+}
+
+.bottomBox {
+  position: absolute;
+  bottom: -5px;
+  left: 0px;
+  height: 50px;
+  background: #fff;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding-right: 20px;
+  justify-content: flex-end;
+  box-shadow: 0 -1px 2px 0 rgba(0, 0, 0, 0.03);
+}
+
+.titleWord {
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  section > span {
+    padding-right: 100px;
+  }
+}
+
+.titleBox {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  p {
+    font-weight: 600;
+  }
+}
+
+.targetFlex {
+  display: flex;
+  list-style-type: none;
+  flex-wrap: wrap;
+  padding: 0;
+  li {
+    height: 32px;
+    padding: 0 36px 0 12px;
+    background: rgba(9, 193, 153, 0.06);
+    border: 1px solid #09c199;
+    line-height: 32px;
+    border-radius: 2px;
+    color: #09c199;
+    margin: 10px 20px 0px 0px;
+    position: relative;
+    .close {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      top: 11px;
+      right: 12px;
+    }
+    .close::before,
+    .close::after {
+      position: absolute;
+      content: ' ';
+      background-color: #09c199;
+      width: 1px;
+      height: 12px;
+    }
+    .close::before {
+      transform: rotate(45deg);
+    }
+    .close::after {
+      transform: rotate(-45deg);
+    }
+  }
+}
+
+.labels {
+  position: relative;
+  bottom: 15px;
+  li {
+    height: 32px;
+    padding: 0 12px;
+  }
+}
+
+.formBox {
+  div {
+    margin: 0 0 25px 14px;
+    color: #333;
+    line-height: 22px;
+    font-size: 14px;
+  }
+  div:last-child {
+    margin: 0 0 0 14px;
+  }
+}
+
+.skuList {
+  display: flex;
+}
+
+.skuItem {
+  margin-right: 20px;
+}

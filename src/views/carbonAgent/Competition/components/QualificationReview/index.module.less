@@ -1,0 +1,131 @@
+.dialog {
+  max-width: calc(100vw - 32px);
+  :global(.ant-modal-content) {
+    border-radius: 16px;
+  }
+  :global(.ant-modal-body) {
+    padding-right: 4px;
+  }
+  :global(.ant-alert) {
+    margin-top: 16px;
+  }
+}
+.summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 16px 0 12px;
+  border-bottom: 1px solid #edf0f2;
+  h2 {
+    margin: 0;
+    color: #18373d;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 30px;
+    overflow-wrap: anywhere;
+  }
+  > span {
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+}
+.section {
+  margin-top: 20px;
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 12px;
+    color: #29454b;
+    font-size: 14px;
+    font-weight: 600;
+  }
+}
+.details {
+  :global(.ant-descriptions-item-label) {
+    color: #7b8791;
+  }
+  :global(.ant-descriptions-item-content) {
+    color: #263e45;
+    overflow-wrap: anywhere;
+  }
+}
+.precheck {
+  background: #f6f8fa;
+  border: 1px solid #e8edf0;
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-top: 20px;
+  h3 {
+    margin: 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+}
+.matched {
+  background: #f1faf7;
+  border-color: #d6eee5;
+}
+.matchMessage {
+  margin: 10px 0 !important;
+  color: #354d54;
+  font-size: 13px;
+  line-height: 22px;
+}
+.matchMeta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  color: #7b8791;
+  font-size: 12px;
+  line-height: 20px;
+}
+.files {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  :global(.ant-btn) {
+    display: flex;
+    align-items: center;
+    height: 48px;
+    padding: 12px 16px;
+    border-color: #e4e9ed;
+    border-radius: 8px;
+    text-align: left;
+  }
+  :global(.ant-btn) > span:nth-child(2) {
+    flex: 1;
+  }
+  :global(.anticon) {
+    color: #638480;
+  }
+}
+.count {
+  color: #8b969f;
+  font-size: 12px;
+  font-weight: 400;
+}
+.members {
+  :global(.ant-table) {
+    border: 1px solid #edf0f2;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+}
+@media (max-width: 600px) {
+  .summary {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .files {
+    grid-template-columns: 1fr;
+  }
+  .precheck {
+    padding: 14px;
+  }
+}

@@ -1,0 +1,15 @@
+.wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+
+  .infos {
+    display: flex;
+    flex-wrap: nowrap;
+  }
+
+  .examineType {
+    margin-right: 20px;
+  }
+}

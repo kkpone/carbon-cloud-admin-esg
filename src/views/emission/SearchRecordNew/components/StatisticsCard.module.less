@@ -1,0 +1,100 @@
+.statisticsContainer {
+  margin-bottom: 24px;
+}
+
+.statisticsCard {
+  .ant-card-head {
+    border-bottom: 1px solid #f0f0f0;
+    
+    .ant-card-head-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #262626;
+    }
+  }
+  
+  .ant-card-body {
+    padding: 24px;
+  }
+}
+
+.filters {
+  display: flex;
+  align-items: center;
+  
+  .ant-select,
+  .ant-picker {
+    border-radius: 6px;
+  }
+}
+
+.metricCard {
+  text-align: center;
+  border: 1px solid #f0f0f0;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+  transition: all 0.3s ease;
+  
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-color: #d9d9d9;
+  }
+  
+  .ant-card-body {
+    padding: 20px 16px;
+  }
+  
+  .ant-statistic {
+    .ant-statistic-title {
+      font-size: 14px;
+      color: #8c8c8c;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    
+    .ant-statistic-content {
+      .ant-statistic-content-value {
+        font-size: 24px;
+        font-weight: 600;
+        color: #262626;
+      }
+      
+      .ant-statistic-content-suffix {
+        font-size: 16px;
+        color: #8c8c8c;
+        margin-left: 4px;
+      }
+    }
+  }
+}
+
+// 响应式设计
+@media (max-width: 1200px) {
+  .metricCard {
+    .ant-statistic {
+      .ant-statistic-content {
+        .ant-statistic-content-value {
+          font-size: 20px;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .filters {
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-end;
+  }
+  
+  .metricCard {
+    .ant-statistic {
+      .ant-statistic-content {
+        .ant-statistic-content-value {
+          font-size: 18px;
+        }
+      }
+    }
+  }
+}

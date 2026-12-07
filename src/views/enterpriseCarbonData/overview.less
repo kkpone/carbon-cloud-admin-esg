@@ -1,0 +1,216 @@
+.iesg-overview-page {
+  min-height: 100%;
+  padding: 24px;
+  background: #f5f7f6;
+  .iesg-overview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+    h3 {
+      margin: 0 0 8px;
+      color: #243e32;
+      font-size: 24px;
+    }
+    .ant-typography {
+      margin-bottom: 0;
+    }
+  }
+  .iesg-overview-stats {
+    margin-bottom: 20px;
+  }
+  .iesg-stat-card {
+    height: 100%;
+    border-color: #e5ebe7;
+    border-bottom: 3px solid var(--stat-color);
+    .ant-card-body {
+      padding: 24px;
+    }
+    .ant-statistic-title {
+      color: #7a887f;
+      font-size: 13px;
+    }
+    .ant-statistic-content {
+      color: var(--stat-color);
+      font-weight: 600;
+      font-size: 28px;
+    }
+    .ant-typography {
+      font-size: 12px;
+    }
+  }
+  .iesg-stat-company {
+    --stat-color: #438b6e;
+    --stat-bg: #edf7f1;
+  }
+  .iesg-stat-report {
+    --stat-color: #7a66bd;
+    --stat-bg: #f3effa;
+  }
+  .iesg-stat-complete {
+    --stat-color: #a58842;
+    --stat-bg: #fcf7e8;
+  }
+  .iesg-stat-content {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .iesg-stat-icon {
+    display: inline-flex;
+    padding: 12px;
+    font-size: 22px;
+    color: var(--stat-color);
+    background: var(--stat-bg);
+    border-radius: 10px;
+  }
+  .iesg-overview-section {
+    margin-bottom: 20px;
+    border-color: #e5ebe7;
+  }
+  .iesg-overview-card-title {
+    padding: 12px 0;
+    strong {
+      display: block;
+      color: #30463a;
+      font-size: 16px;
+    }
+    span {
+      display: block;
+      margin-top: 5px;
+      font-size: 12px;
+      color: #87928a;
+      font-weight: normal;
+      white-space: normal;
+    }
+  }
+  .iesg-industry-distribution {
+    max-height: 420px;
+    overflow-y: auto;
+  }
+  .iesg-industry-row {
+    display: grid;
+    grid-template-columns: 190px minmax(60px, 1fr) 90px;
+    align-items: center;
+    gap: 24px;
+    padding: 8px 0;
+  }
+  .iesg-industry-link {
+    padding: 0;
+    height: auto;
+    white-space: normal;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  .iesg-industry-unknown {
+    color: #87928a;
+  }
+  .iesg-industry-count {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: #34483b;
+    font-weight: 600;
+    small {
+      color: #89958d;
+      font-weight: normal;
+    }
+  }
+  .iesg-overview-recent {
+    .ant-card-body {
+      padding: 0;
+    }
+    .ant-table-thead > tr > th {
+      color: #7a877f;
+      font-weight: 500;
+      font-size: 12px;
+      background: #f7faf8;
+    }
+    .ant-table-cell {
+      border-color: #edf1ee;
+    }
+  }
+  .iesg-recent-company {
+    height: auto;
+    padding: 0;
+    white-space: normal;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  .iesg-overview-note {
+    margin: 16px 0 0;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  .ant-empty {
+    padding: 36px 0;
+  }
+}
+@media (max-width: 767px) {
+  .iesg-overview-page {
+    padding: 12px;
+    .ant-card-head {
+      padding: 0 16px;
+    }
+    .ant-card-body {
+      padding: 16px;
+    }
+    .iesg-overview-recent .ant-card-body {
+      padding: 0;
+    }
+    .iesg-industry-row {
+      grid-template-columns: 105px minmax(30px, 1fr) 65px;
+      gap: 10px;
+    }
+    .iesg-overview-header {
+      margin-bottom: 20px;
+    }
+  }
+}
+
+.iesg-overview-page {
+  .iesg-stat-card {
+    position: relative;
+    overflow: hidden;
+  }
+  .iesg-stat-card::after {
+    content: '';
+    position: absolute;
+    top: -24px;
+    right: -24px;
+    width: 94px;
+    height: 94px;
+    border-radius: 50%;
+    background: var(--stat-bg);
+    opacity: 0.6;
+    pointer-events: none;
+  }
+  .iesg-stat-content {
+    position: relative;
+    z-index: 1;
+  }
+  .iesg-recent-company {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #34483b;
+    font-weight: 500;
+  }
+  .iesg-recent-company .ant-avatar {
+    flex-shrink: 0;
+    color: #438b6e;
+    background: #edf7f1;
+  }
+  .iesg-recent-company small {
+    display: block;
+    margin-top: 4px;
+    color: #7a887f;
+    font-size: 11px;
+    font-weight: normal;
+  }
+  .iesg-industry-link {
+    justify-content: flex-start;
+    color: #52635a;
+  }
+}

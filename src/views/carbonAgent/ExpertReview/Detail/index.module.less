@@ -1,0 +1,401 @@
+.page {
+  min-height: calc(100vh - 136px);
+  margin: -16px;
+  padding: 24px;
+  color: #102f30;
+  background: #f3f6f8;
+}
+
+.hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  margin-bottom: 8px;
+  color: #05766f;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.title {
+  margin: 0;
+  color: #102f30;
+  font-size: 28px;
+  line-height: 36px;
+}
+
+.description {
+  margin: 10px 0 0;
+  color: #72858b;
+}
+
+.backButton {
+  height: 38px;
+  border-radius: 8px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 16px;
+  align-items: start;
+}
+
+.card {
+  margin-bottom: 16px;
+  padding: 18px;
+  border: 1px solid #dfe8ea;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.taskHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.reviewNo {
+  margin-bottom: 8px;
+  color: #8b9ca1;
+  font-size: 13px;
+}
+
+.taskTitle {
+  margin: 0;
+  color: #102f30;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.statusTag {
+  margin-inline-end: 0;
+  border: none;
+  border-radius: 14px;
+  font-weight: 600;
+}
+
+.tagPending {
+  color: #1d6fe8;
+  background: #eaf3ff;
+}
+
+.tagReviewing {
+  color: #007b72;
+  background: #e4f7f3;
+}
+
+.tagNeedSupplement {
+  color: #c66a00;
+  background: #fff1e3;
+}
+
+.tagCompleted {
+  color: #238047;
+  background: #e9f7ed;
+}
+
+.tagDefault {
+  color: #5c6f74;
+  background: #edf2f3;
+}
+
+.metaGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(130px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.metaItem {
+  padding: 12px;
+  border-radius: 8px;
+  background: #f7fafb;
+}
+
+.metaLabel {
+  margin-bottom: 6px;
+  color: #76898e;
+  font-size: 12px;
+}
+
+.metaValue {
+  color: #183b3d;
+  font-weight: 700;
+}
+
+.purpose {
+  padding: 12px;
+  color: #345358;
+  line-height: 22px;
+  border-radius: 8px;
+  background: #f7fafb;
+  white-space: pre-wrap;
+}
+
+.snapshotCard {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1.3fr) minmax(130px, 0.8fr) minmax(150px, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  margin-top: 14px;
+  padding: 16px;
+  border: 1px solid #dfe8ea;
+  border-left: 3px solid #008f85;
+  border-radius: 8px;
+}
+
+.snapshotIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: #6e868b;
+  border: 1px solid #dfe8ea;
+  border-radius: 8px;
+  background: #f7fafb;
+  font-size: 20px;
+}
+
+.snapshotTitle {
+  overflow: hidden;
+  color: #183b3d;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.snapshotSub,
+.snapshotLabel {
+  margin-top: 4px;
+  color: #7b8d92;
+  font-size: 12px;
+}
+
+.snapshotValue {
+  color: #183b3d;
+  font-weight: 700;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 12px;
+}
+
+.sectionTitle {
+  margin: 0;
+  color: #102f30;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.sectionHint {
+  color: #8b9ca1;
+  font-size: 13px;
+}
+
+.fileList {
+  border: 1px solid #e1eaec;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.fileItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px;
+  background: #fff;
+
+  & + & {
+    border-top: 1px solid #e8eff1;
+  }
+}
+
+.fileName {
+  color: #183b3d;
+  font-weight: 700;
+}
+
+.fileMeta {
+  margin-top: 4px;
+  color: #8b9ca1;
+  font-size: 12px;
+}
+
+.issueTable {
+  border: 1px solid #dfe8ea;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.issueHeader,
+.issueRow {
+  display: grid;
+  grid-template-columns: 150px 90px minmax(220px, 1fr) minmax(220px, 1fr) 48px;
+  gap: 0;
+  align-items: stretch;
+}
+
+.issueHeader {
+  color: #476166;
+  background: #f2f6f7;
+  font-weight: 700;
+}
+
+.issueCell {
+  padding: 12px;
+  border-right: 1px solid #e5ecee;
+
+  &:last-child {
+    border-right: none;
+  }
+}
+
+.issueRow {
+  border-top: 1px solid #e5ecee;
+  background: #fff;
+}
+
+.issueActions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.severityHigh {
+  color: #d4380d;
+  background: #fff1e8;
+}
+
+.severityMedium {
+  color: #d48806;
+  background: #fff7e6;
+}
+
+.severityLow {
+  color: #237804;
+  background: #f6ffed;
+}
+
+.addIssue {
+  height: 32px;
+  border-radius: 8px;
+}
+
+.opinionHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.autoSave {
+  color: #8b9ca1;
+  font-size: 13px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.primaryAction {
+  border-color: #007b72;
+  background: #007b72;
+
+  &:hover {
+    border-color: #008f85 !important;
+    background: #008f85 !important;
+  }
+}
+
+.logsCard {
+  position: sticky;
+  top: 88px;
+  padding: 18px;
+  border: 1px solid #dfe8ea;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.logsHeader {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.logTitle {
+  color: #102f30;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.logCount {
+  color: #8b9ca1;
+}
+
+.logStep {
+  color: #183b3d;
+  font-weight: 700;
+}
+
+.logContent {
+  margin-top: 5px;
+  color: #5d7378;
+  line-height: 20px;
+}
+
+.logMeta {
+  margin-top: 8px;
+  color: #8b9ca1;
+  font-size: 12px;
+}
+
+.emptyWrap {
+  padding: 28px 0;
+}
+
+@media (max-width: 1180px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .logsCard {
+    position: static;
+  }
+}
+
+@media (max-width: 900px) {
+  .metaGrid,
+  .snapshotCard,
+  .issueHeader,
+  .issueRow {
+    grid-template-columns: 1fr;
+  }
+
+  .snapshotCard {
+    align-items: flex-start;
+  }
+
+  .issueHeader {
+    display: none;
+  }
+
+  .issueCell {
+    border-right: none;
+  }
+}

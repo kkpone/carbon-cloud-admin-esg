@@ -1,0 +1,29 @@
+.wrapper {
+  .form {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 1800px;
+  }
+
+  .formItem {
+    flex: 0 0 320px;
+    margin-right: 30px;
+    margin-bottom: 20px;
+  }
+
+  .tableWrapper {
+    flex: 1 1 100%;
+
+    :global(.ant-form-item) {
+      margin-bottom: 0;
+    }
+  }
+
+  .disableForm {
+    :global(.ant-input[disabled]),
+    :global(.ant-select-disabled.ant-select:not(.ant-select-customize-input)
+        .ant-select-selector) {
+      color: @text-color;
+    }
+  }
+}

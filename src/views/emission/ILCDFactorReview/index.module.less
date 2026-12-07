@@ -1,0 +1,62 @@
+.wrapper {
+  background: #fff;
+  border-radius: 4px;
+  padding: 0 24px;
+
+  .searchBar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 0 0;
+
+    .searchItem {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+
+      label {
+        color: var(--text-gray-8-primary, #343a40);
+        font-size: 14px;
+      }
+
+      .searchInput {
+        width: 200px;
+      }
+
+      .searchSelect {
+        width: 140px;
+      }
+    }
+
+    .searchBtns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+  }
+
+  .tableWrapper {
+    padding: 16px 0;
+  }
+
+  .tableToolbar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 12px;
+  }
+}
+
+.operateColumn {
+  display: flex;
+  column-gap: 8px;
+
+  :global {
+    .ant-btn {
+      padding: 0;
+      height: 22px;
+    }
+  }
+}

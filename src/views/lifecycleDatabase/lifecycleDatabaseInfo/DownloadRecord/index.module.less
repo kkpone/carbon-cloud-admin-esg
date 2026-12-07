@@ -1,0 +1,26 @@
+.downloadRecordWrapper {
+  height: 100%;
+  padding: 16px;
+  background: @whiteBg;
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .tableBox {
+    background: #fff;
+    :global {
+      .ant-table {
+        margin-top: 20px;
+      }
+      .ant-col {
+        max-width: 240px;
+        margin-right: 10px;
+        margin-left: 0;
+      }
+      .ant-pro-query-filter-actions {
+        text-align: left;
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+.addSourceModal {
+  :global {
+    .ant-form-item {
+      margin-bottom: 20px;
+    }
+
+    .ant-form-item-label {
+      padding-bottom: 4px;
+      
+      > label {
+        font-size: 14px;
+        height: auto;
+      }
+    }
+  }
+}
+

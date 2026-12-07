@@ -1,0 +1,242 @@
+.page {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  min-height: 100%;
+  padding: 28px 32px 48px;
+  background: radial-gradient(
+      circle at 88% 4%,
+      rgb(0 162 146 / 9%),
+      transparent 26%
+    ),
+    #f6f8f8;
+}
+
+.hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  margin-bottom: 8px;
+  color: #00867d;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  color: #102d2b;
+  font-weight: 650;
+  font-size: 30px;
+  line-height: 1.25;
+}
+
+.description {
+  max-width: 760px;
+  margin: 10px 0 0;
+  color: #637875;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.summary {
+  display: flex;
+  gap: 12px;
+}
+
+.summaryCard {
+  min-width: 124px;
+  padding: 14px 18px;
+  border: 1px solid #dbe8e6;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 86%);
+  box-shadow: 0 8px 28px rgb(25 72 68 / 6%);
+}
+
+.summaryValue {
+  display: block;
+  color: #006b63;
+  font-weight: 650;
+  font-size: 24px;
+}
+
+.summaryLabel {
+  margin-top: 3px;
+  color: #7a8c89;
+  font-size: 12px;
+}
+
+.content {
+  overflow: hidden;
+  border: 1px solid #dde8e6;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 14px 40px rgb(28 67 64 / 7%);
+}
+
+.tabs {
+  padding: 0 24px;
+}
+
+.tabBody {
+  padding: 4px 24px 26px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 18px;
+  padding: 16px 18px;
+  border: 1px solid #e1ecea;
+  border-radius: 12px;
+  background: #f8fbfa;
+}
+
+.toolbarText {
+  color: #526a67;
+  line-height: 1.6;
+}
+
+.toolbarText strong {
+  display: block;
+  margin-bottom: 2px;
+  color: #153c38;
+  font-size: 15px;
+}
+
+.primaryButton {
+  border-color: #007b72;
+  background: #007b72;
+  box-shadow: none;
+}
+
+.primaryButton:hover,
+.primaryButton:focus {
+  border-color: #00675f !important;
+  background: #00675f !important;
+}
+
+.clientCell {
+  display: flex;
+  align-items: center;
+  min-width: 220px;
+}
+
+.clientLogo {
+  display: grid;
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  margin-right: 12px;
+  overflow: hidden;
+  border: 1px solid #dce9e7;
+  border-radius: 11px;
+  background: #edf8f6;
+  color: #007b72;
+  font-weight: 700;
+  font-size: 16px;
+  place-items: center;
+}
+
+.clientLogo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.clientName {
+  color: #143431;
+  font-weight: 600;
+}
+
+.clientId {
+  max-width: 250px;
+  margin-top: 3px;
+  color: #879693;
+  font-size: 12px;
+}
+
+.scopeGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.scopeTag {
+  margin: 0;
+  border: 0;
+  background: #eaf8f5;
+  color: #06746b;
+}
+
+.statusEnabled {
+  border-color: #c1eee4;
+  background: #e9faf6;
+  color: #007f73;
+}
+
+.statusDisabled {
+  border-color: #e3e7e6;
+  background: #f4f6f6;
+  color: #778582;
+}
+
+.statusDraft {
+  border-color: #f0dfb4;
+  background: #fff9e9;
+  color: #9a6a08;
+}
+
+.action {
+  padding-inline: 4px;
+  color: #007b72;
+}
+
+.dangerAction {
+  color: #bd3c44;
+}
+
+.policyName {
+  color: #153c38;
+  font-weight: 600;
+}
+
+.policyCode {
+  color: #8a9997;
+  font-size: 12px;
+}
+
+.limitGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 18px;
+}
+
+.formHint {
+  margin: -10px 0 18px;
+  padding: 11px 13px;
+  border-radius: 8px;
+  background: #f1f8f7;
+  color: #54706c;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 1100px) {
+  .hero {
+    display: block;
+  }
+
+  .summary {
+    margin-top: 18px;
+  }
+
+  .limitGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

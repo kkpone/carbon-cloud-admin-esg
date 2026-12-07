@@ -1,0 +1,52 @@
+.readOnly {
+  &,
+  & :global(.ant-select-selector) {
+    border: none !important;
+  }
+
+  span,
+  input {
+    color: @text-color !important;
+  }
+}
+
+/* 公告 创建、查看、编辑 */
+.wrapper {
+  :global(.bf-container) {
+    z-index: 1;
+    border: 1px solid @borderColor;
+  }
+
+  .actions {
+    z-index: 4;
+  }
+
+  .form {
+    display: flex;
+    flex-flow: row wrap;
+
+    & > div {
+      width: 100%;
+    }
+
+    & .radioItem {
+      width: 50%;
+      margin-right: 20px;
+    }
+
+    & .pickerItem {
+      width: calc(50% - 20px);
+
+      :global(.ant-form-item-control),
+      :global(.ant-picker) {
+        flex: 1 1 100%;
+        width: 100%;
+        max-width: 450px;
+      }
+    }
+  }
+
+  .editor {
+    height: 600px;
+  }
+}

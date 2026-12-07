@@ -1,0 +1,100 @@
+.wrapper {
+  width: 360px;
+  max-height: 600px;
+  overflow-y: auto;
+
+  .close {
+    position: absolute;
+    top: 10px;
+    right: 16px;
+    cursor: pointer;
+  }
+
+  .item {
+    // border: 1px solid #2b2b2b;
+    border-radius: 6px;
+    margin: 8px 0;
+    padding: 8px;
+
+    .header {
+      width: 100%;
+      display: flex;
+
+      .operator {
+        width: 50%;
+        color: #6c757d;
+        font-size: 12px;
+        font-weight: 500;
+        // margin-left: 8px;
+        line-height: 12px;
+        text-align: right;
+      }
+
+      .time {
+        width: 50%;
+        color: #999ea4;
+        font-size: 12px;
+        line-height: 12px;
+      }
+    }
+
+    .editFields {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+
+      .fieldItem {
+        width: 48%;
+        margin-top: 6px;
+
+        .fieldName {
+          font-size: 16px;
+          font-weight: 600px;
+          color: #2b2b2b;
+          margin: 6px 0;
+        }
+
+        .change {
+          font-size: 12px;
+          color: #999ea4;
+          margin-bottom: 12px;
+          margin-top: 12px;
+          display: flex;
+          align-items: center;
+
+          gap: 2px;
+
+          .value {
+            background-color: #e4e6e9;
+            color: #2b2b2b;
+            padding: 6px;
+          }
+        }
+      }
+    }
+
+    .labelList {
+
+      .labelOpera {
+        font-size: 16px;
+        font-weight: 600;
+        color: #2b2b2b;
+        margin: 2px 2px;
+      }
+
+      .labelItem {
+        border: 1px solid #dee0e3;
+        border-radius: 6px;
+        padding: 2px 6px;
+        margin-bottom: 6px;
+
+        .operation {
+          color: #6c757d;
+          font-weight: 600;
+          font-size: 16px;
+        }
+      }
+    }
+  }
+}

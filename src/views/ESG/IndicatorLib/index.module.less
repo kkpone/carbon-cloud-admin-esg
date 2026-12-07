@@ -1,0 +1,95 @@
+.pageWrapper {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 140px);
+  min-height: 480px;
+  overflow: hidden;
+
+  :global {
+    .ant-pro-table {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .ant-pro-table > .ant-pro-table-search {
+      flex: 0 0 auto;
+      margin-bottom: 12px;
+    }
+
+    .ant-pro-table > .ant-pro-card:not(.ant-pro-table-search) {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .ant-pro-table > .ant-pro-card:not(.ant-pro-table-search) > .ant-pro-card-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+    }
+  }
+}
+
+.operateColumn {
+  display: flex;
+  column-gap: 8px;
+  :global {
+    .ant-btn {
+      height: 22px;
+      padding: 0;
+    }
+  }
+}
+
+.tableContent {
+  margin-top: 8px;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.table {
+  flex: 1;
+  min-width: 0;
+}
+
+.subjectMenu {
+  width: 210px;
+  flex-shrink: 0;
+  overflow-y: auto;
+}
+
+.subjectItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  &:hover {
+    .subjectBtn {
+      display: inline;
+    }
+  }
+}
+
+.subjectBtn {
+  display: none;
+  cursor: pointer;
+  color: #0cbf9f;
+}
+
+.topicName {
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cascaderOpt {
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

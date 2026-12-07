@@ -1,0 +1,224 @@
+.page {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+  background: #f6f8fa;
+  min-height: calc(100vh - 64px);
+  color: #263a40;
+  :global(.ant-card) {
+    border-color: #e7ecef;
+    box-shadow: none;
+    border-radius: 10px;
+  }
+  :global(.ant-card-head) {
+    min-height: 52px;
+    border-bottom-color: #edf0f2;
+  }
+  :global(.ant-card-head-title) {
+    font-size: 15px;
+    font-weight: 600;
+  }
+  :global(.ant-card-body) {
+    padding: 20px;
+  }
+  :global(.ant-table-thead > tr > th) {
+    background: #f7f9fa;
+    font-weight: 500;
+    color: #52626a;
+    &::before {
+      display: none !important;
+    }
+  }
+  :global(.ant-table-tbody > tr > td) {
+    border-bottom-color: #f0f2f4;
+  }
+  :global(.ant-table-wrapper) {
+    margin-top: 16px;
+    min-width: 0;
+    max-width: 100%;
+  }
+  :global(.ant-table-content) {
+    &::-webkit-scrollbar {
+      height: 8px;
+    }
+    &::-webkit-scrollbar-track {
+      background: #f2f5f6;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: #c7d2d6;
+      border-radius: 4px;
+    }
+  }
+  :global(.ant-input-search) {
+    max-width: 340px;
+  }
+  :global(.ant-tabs-content-holder),
+  :global(.ant-tabs-content),
+  :global(.ant-tabs-tabpane) {
+    min-width: 0;
+  }
+  :global(.ant-tabs-tabpane) {
+    overflow: hidden;
+  }
+  :global(.ant-collapse) {
+    border-color: #e7ecef;
+    background: #fff;
+    border-radius: 10px;
+  }
+  :global(.ant-collapse-header) {
+    font-weight: 500;
+  }
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 32px;
+    color: #263a40;
+  }
+}
+.eventActions {
+  margin-left: auto;
+}
+.eventSelect {
+  width: 360px;
+  max-width: calc(100vw - 80px);
+}
+.workspace {
+  min-height: 600px;
+  > :global(.ant-tabs-nav) {
+    width: 152px;
+    padding: 10px 0;
+  }
+  > :global(.ant-tabs-nav .ant-tabs-tab) {
+    margin: 4px 0 !important;
+    padding: 11px 16px !important;
+    border-radius: 8px;
+    justify-content: flex-start;
+  }
+  > :global(.ant-tabs-nav .ant-tabs-tab-active) {
+    background: #e8f3f0;
+  }
+  > :global(.ant-tabs-nav .ant-tabs-tab-active .ant-tabs-tab-btn) {
+    color: #157867;
+    text-shadow: none;
+    font-weight: 500;
+  }
+  > :global(.ant-tabs-nav .ant-tabs-ink-bar) {
+    display: none;
+  }
+  > :global(.ant-tabs-content-holder) {
+    background: #fff;
+    border: 1px solid #e7ecef !important;
+    border-radius: 12px;
+    margin-left: 20px;
+    padding: 24px;
+  }
+  > :global(.ant-tabs-content-holder > .ant-tabs-content > .ant-tabs-tabpane) {
+    padding-left: 0 !important;
+  }
+}
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.metricSection {
+  min-width: 0;
+  :global(.ant-row) {
+    margin-inline: 0 !important;
+  }
+}
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  h3 {
+    margin: 0;
+    color: #263a40;
+    font-size: 16px;
+    font-weight: 600;
+  }
+}
+.help {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #8a959c;
+  font-size: 12px;
+  cursor: help;
+}
+.metricCard {
+  height: 100%;
+  background: #fafcfc;
+  :global(.ant-statistic-title) {
+    color: #69777e;
+    font-size: 13px;
+  }
+  :global(.ant-statistic-content) {
+    font-size: 30px;
+    font-weight: 600;
+    color: #203e43;
+    font-variant-numeric: tabular-nums;
+  }
+  :global(.ant-btn-link) {
+    padding: 0;
+    margin-top: 8px;
+    height: auto;
+    font-size: 12px;
+    color: #157867;
+  }
+}
+@media (max-width: 1100px) {
+  .page {
+    padding: 16px;
+  }
+  .workspace {
+    > :global(.ant-tabs-nav) {
+      width: 126px;
+    }
+    > :global(.ant-tabs-content-holder) {
+      margin-left: 12px;
+      padding: 16px;
+    }
+  }
+}
+@media (max-width: 767px) {
+  .workspace {
+    flex-direction: column;
+    > :global(.ant-tabs-nav) {
+      width: 100%;
+      max-height: 180px;
+      overflow: auto;
+    }
+    > :global(.ant-tabs-content-holder) {
+      margin: 12px 0 0;
+    }
+  }
+  .eventActions {
+    margin-left: 0;
+  }
+}
+
+.reviewWorkspace {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}

@@ -1,0 +1,311 @@
+.carbonLabel {
+  ::-webkit-scrollbar {
+    display: none;
+  }
+
+  .main {
+    .setTableBtnMain {
+      text-align: right;
+    }
+
+    .tableMain {
+      margin-top: 16px;
+      // :global(.ant-table-cell-scrollbar) {
+      //   display: none;
+      // }
+    }
+  }
+
+  .setBtnMain {
+    width: 100%;
+    .setBtn {
+      margin-right: 16px;
+      color: #b5b8bb;
+      cursor: not-allowed;
+
+      &:last-child {
+        margin-right: 0;
+      }
+    }
+
+    .activeGreen {
+      color: #0cbf9f;
+      cursor: pointer;
+    }
+
+    .activeRed {
+      color: #ed5555;
+      cursor: pointer;
+    }
+  }
+
+  .formMain {
+    padding: 16px;
+    padding-bottom: 40px;
+    overflow-y: auto;
+
+    .formTitle {
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    :global(.ant-formily-item-label) {
+      margin-bottom: 10px;
+      color: #6c757d;
+    }
+
+    :global(.ant-input[disabled]) {
+      color: #343a40;
+    }
+
+    :global(.ant-select-selection-item) {
+      color: #343a40;
+    }
+
+    :global(.ant-picker-input > input[disabled]) {
+      color: #343a40;
+    }
+  }
+
+  .footerMain {
+    position: fixed;
+    bottom: 0;
+    left: 212px;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(100% - 215px);
+    height: 60px;
+    background: #fff;
+    box-shadow: 0 -4px 8px 0 #0000000a;
+
+    .btn {
+      margin-right: 12px;
+    }
+  }
+}
+
+.carbonLabelPreview {
+  :global(.ant-modal) {
+    top: 50px;
+  }
+  :global(.ant-modal-body) {
+    height: 700px;
+    padding: 16px;
+    overflow-y: auto;
+  }
+}
+
+.carbonLabelAuditForm {
+  padding: 0 !important;
+  background: #f8f8f8;
+
+  .auditHeader {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 56px;
+    padding-left: 16px;
+    background: #fff;
+
+    .auditHeaderIcon {
+      width: 32px;
+      height: 32px;
+      margin-right: 16px;
+    }
+
+    .auditLabel {
+      color: #999ea4;
+    }
+
+    .auditValue {
+      margin-right: 24px;
+      color: #343a40;
+    }
+  }
+
+  .formMain {
+    display: flex;
+    margin-top: 16px;
+    padding-bottom: 0;
+    background: #fff;
+
+    .formMainLeft {
+      position: relative;
+      padding: 16px;
+      overflow-y: auto;
+      transition: width 0.5s;
+
+      ::-webkit-scrollbar {
+        display: none;
+      }
+
+      .showHidenAuditForm {
+        right: 0;
+        border-radius: 24px 0 0 24px;
+      }
+    }
+  }
+
+  .auditModal {
+    .mainTitle {
+      margin-top: 16px;
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+
+    .mainModal {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 16px;
+
+      .mainImg {
+        width: 112px;
+        height: 112px;
+        background: #2dd765;
+        border-radius: 50%;
+      }
+
+      .mainQr {
+        width: 112px;
+        height: 112px;
+        background: #999ea4;
+      }
+    }
+
+    .noPassMain {
+      margin-bottom: 16px;
+
+      .noPassTitle {
+        margin-top: 16px;
+        margin-bottom: 10px;
+
+        &::before {
+          color: red;
+          content: '* ';
+        }
+      }
+    }
+
+    :global(.ant-modal-body) {
+      padding: 16px;
+    }
+
+    :global(.ant-modal-header) {
+      padding: 16px;
+    }
+  }
+
+  .footerBackground {
+    height: 20px;
+    background: #f8f8f8;
+  }
+}
+
+.formMainRight {
+  position: relative;
+  width: 300px;
+  padding: 0 16px 16px;
+  overflow-y: auto;
+  border-left: 1px solid #ebedf0;
+
+  .listMain {
+    padding-left: 20px;
+    border-left: 1px dashed #ebedf0;
+
+    .everyMain {
+      position: relative;
+      margin-bottom: 32px;
+
+      .comment {
+        padding: 5px 8px;
+        color: #6c757d;
+        line-height: 1.5;
+        background: #f7f8f9;
+      }
+
+      .everyTag {
+        position: absolute;
+        top: 5px;
+        left: -26px;
+        width: 12px;
+        height: 12px;
+        background-color: #fff;
+        border: 2px solid #d2d6da;
+        border-radius: 50%;
+      }
+
+      .everyTagSuccess {
+        background-color: #0cbf9f;
+        border-color: #0cbf9f;
+      }
+
+      .everyMainHeader {
+        color: #6c757d;
+        font-weight: 500;
+      }
+
+      .everyMainHeaderSuccess {
+        color: #0cbf9f;
+      }
+
+      .timeMain {
+        .createTime {
+          margin-right: 8px;
+          color: #999ea4;
+          font-size: 12px;
+        }
+
+        .userName {
+          color: #6c757d;
+          font-weight: 500;
+          font-size: 12px;
+        }
+      }
+    }
+  }
+}
+
+.showHidenAuditList {
+  position: absolute;
+  top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #ebedf0;
+  cursor: pointer;
+
+  .iconAudit {
+    font-size: 12px;
+  }
+
+  &:hover {
+    color: #0cbf9f;
+  }
+}
+
+.listHeader {
+  display: flex;
+  align-items: center;
+  height: 56px;
+  padding-left: 36px;
+
+  .showHidenAuditList {
+    left: 0;
+    border-radius: 0 24px 24px 0;
+  }
+
+  .listHeaderLabel {
+    margin-right: 8px;
+    font-weight: 500;
+    font-size: 16px;
+  }
+
+  .listHeaderVale {
+    color: #999ea4;
+    font-size: 12px;
+  }
+}

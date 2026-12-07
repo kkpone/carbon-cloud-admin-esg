@@ -1,0 +1,100 @@
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
+}
+.code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 60vh;
+  overflow: auto;
+}
+
+.hint {
+  color: #7c878f;
+  font-size: 13px;
+  line-height: 22px;
+  margin: 0;
+}
+
+.toolbar {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.dataSelect {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1 1 280px;
+  min-width: 0;
+  max-width: 420px;
+}
+.result {
+  :global(.ant-card-body) {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  :global(.ant-select) {
+    align-self: flex-start;
+    min-width: 150px;
+  }
+}
+
+.resultActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.search {
+  width: 280px;
+  max-width: 100%;
+}
+.summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: 8px;
+  background: #f7f9fa;
+  > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  span {
+    color: #7c878f;
+    font-size: 13px;
+  }
+  strong {
+    font-size: 24px;
+    line-height: 32px;
+    font-variant-numeric: tabular-nums;
+  }
+}
+.score {
+  color: #006e68;
+  font-variant-numeric: tabular-nums;
+}
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.detail > button {
+  align-self: flex-start;
+}
+
+@media (max-width: 900px) {
+  .summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

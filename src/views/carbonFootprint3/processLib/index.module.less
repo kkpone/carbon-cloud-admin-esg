@@ -1,0 +1,85 @@
+.processLibDiv {
+  position: relative;
+  // width: 100%;
+  overflow-x: initial;
+  overflow-y: auto;
+
+  .main {
+    position: relative;
+    padding: 0;
+
+    &_table {
+      margin-top: 6px;
+    }
+
+    .mainHeader {
+      .setBtn {
+        position: absolute;
+        top: 0;
+        right: 0;
+
+        .btn {
+          min-width: 70px;
+        }
+      }
+    }
+  }
+
+  /* 一级标题 */
+  .productTitle {
+    color: #343a40;
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .operateBtn {
+    margin-right: 20px;
+    color: #0cbf9f;
+    cursor: pointer;
+
+    &:nth-last-of-type(1) {
+      margin-right: 0;
+    }
+  }
+
+  .processInAddIcon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .operateCeil {
+    display: flex;
+    align-items: center;
+  }
+
+  .processLibStatus {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 28px;
+    border-radius: 100px;
+  }
+
+  .processLibActiveStatus {
+    color: #09c199;
+    background: #f0fbf9;
+  }
+
+  .processLibIncompleteStatus {
+    color: #6c757d;
+    background: #f6f6f6;
+  }
+
+  .ellipsisText {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .mainContainer {
+    height: 100%;
+    padding: 0 !important;
+  }
+}

@@ -1,0 +1,64 @@
+.outterBox {
+  background: #fff;
+  padding: 16px;
+
+  :global(.ant-table-row-expand-icon::before) {
+    background: url('./img/icon-down.svg') no-repeat;
+    background-size: 15px 15px;
+    width: 15px;
+    height: 15px;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+  }
+
+  :global(.ant-table-row-expand-icon) {
+    border: none;
+  }
+
+  :global(.ant-table-row-expand-icon::after) {
+    top: auto;
+  }
+}
+
+.topWord {
+  display: flex;
+
+  p {
+    color: #333333;
+    margin-right: 80px;
+  }
+
+}
+
+.downUpIcon {}
+
+.firstClassName {
+  margin-bottom: 24px;
+}
+
+.formBox {
+  position: relative;
+  left: -17px
+}
+
+.saveBtn {
+  position: fixed;
+  width: 100%;
+  bottom: 0;
+  background: #fff;
+  left: 0;
+  display: flex;
+  justify-content: flex-end;
+  padding: 14px 20px 14px 0;
+  box-sizing: border-box;
+}
+
+.emissionBtn {
+  display: flex;
+  justify-content: flex-end;
+  position: relative;
+  bottom: 40px;
+  margin-bottom: -20px;
+}

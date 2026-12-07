@@ -1,0 +1,56 @@
+.layout {
+  display: grid;
+  grid-template-columns: 244px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+}
+
+.sidebar {
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+
+.account {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid #e5e7eb;
+
+  span {
+    color: #5c656a;
+    font-size: 13px;
+  }
+}
+
+.details {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+
+  > * {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.clickable {
+  cursor: pointer;
+}
+.name {
+  max-width: 100%;
+  height: auto;
+  padding: 0;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

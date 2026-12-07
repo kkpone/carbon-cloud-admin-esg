@@ -1,0 +1,130 @@
+.wrapper {
+  padding: 0 !important;
+  background: #f2f4f7 !important;
+  min-height: 100vh;
+
+  .header {
+    padding-top: 18px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+
+    background-image: url('./background.png');
+    background-size: 100% auto;
+    background-repeat: no-repeat;
+
+    .headerActionWrapper {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      width: 100%;
+    }
+
+    .actionItem {
+      align-self: flex-start;
+      padding: 6px 24px;
+      color: var(--text-gray-7-secondary, #6c757d);
+
+      /* Body 内容/@body-m */
+      font-family: 'PingFang SC';
+      font-size: 14px;
+      font-style: normal;
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      cursor: pointer;
+      font-weight: 400;
+      line-height: 22px; /* 157.143% */
+    }
+    .actionItem:hover {
+      background-color: rgba(128, 128, 128, 0.06);
+      border-radius: 4px;
+    }
+  }
+
+  .content {
+    width: 1200px;
+    margin: 0 auto 60px;
+    padding: 0 24px;
+
+    .title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-gray-8-primary, #343a40);
+
+      /* Body 内容/@body-l-b */
+      font-family: 'PingFang SC';
+      font-size: 20px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: 28px;
+      margin: 32px 0 20px;
+
+      .totalInfo {
+        font-size: 14px;
+        font-weight: 400;
+        color: #6c757d;
+    }
+    }
+
+    :global {
+      .ant-table-wrapper {
+        background: #ffffff;
+        border-radius: 8px;
+        padding: 20px;
+        }
+
+      .ant-table {
+          font-size: 14px;
+      }
+
+      .ant-table-thead > tr > th {
+        background: #fafafa;
+        color: #333333;
+          font-weight: 500;
+        }
+
+      .ant-table-tbody > tr > td {
+        color: #666666;
+      }
+
+      .ant-table-tbody > tr:hover > td {
+        background: #f7f8f9;
+      }
+    }
+
+    .fileName {
+      color: #333333;
+      cursor: pointer;
+
+      &:hover {
+        color: #09c199;
+    }
+  }
+}
+
+.empty {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  margin-top: 68px;
+  justify-content: center;
+  align-items: center;
+    background: #ffffff;
+    padding: 60px 20px;
+    border-radius: 8px;
+}
+
+  .paginationWrapper {
+    margin-top: 20px;
+  display: flex;
+    justify-content: flex-end;
+    background: #ffffff;
+    padding: 16px 20px;
+    border-radius: 8px;
+}
+}

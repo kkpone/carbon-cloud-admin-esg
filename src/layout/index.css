@@ -1,0 +1,86 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.layout--side-bar {
+  flex-direction: row;
+}
+.layout__main {
+  position: relative;
+  flex: 1;
+  height: 100vh;
+  overflow-y: scroll;
+  background-color: #f8f8f8;
+}
+.layout__container {
+  padding: 20px;
+  background-color: #f8f8f8;
+}
+.layout__container--fix {
+  padding-top: 75px;
+  min-height: 100vh;
+  display: flex;
+  flex-flow: column;
+}
+.ayout__route {
+  background-color: white;
+  min-height: 100vh;
+}
+.layout__container--fixed {
+  max-width: 1250px;
+  margin: 0 auto;
+}
+.layout--weak {
+  filter: invert(80%);
+}
+.layout__route {
+  position: relative;
+  height: 100%;
+  flex: 1;
+  background: #fff;
+  padding: 16px;
+}
+.layout__route-enter {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate3d(40px, 0, 0);
+  opacity: 0;
+}
+.layout__route-enter-active {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  transition: all 300ms;
+}
+.layout__route-exit {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+.layout__route-exit-active {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate3d(-40px, 0, 0);
+  opacity: 0;
+  transition: all 300ms;
+}
+:global .changePass .ant-form-item-label {
+  width: 100px;
+}
+.footer_btn {
+  display: flex;
+  width: 100%;
+  justify-content: flex-end;
+  margin-top: 30px;
+}
+.footer_btn_sub {
+  width: 70px;
+  float: right;
+}

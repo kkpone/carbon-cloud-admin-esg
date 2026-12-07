@@ -1,0 +1,110 @@
+.stageListMain {
+  display: flex;
+  flex-wrap: wrap;
+
+  .closeIcon {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    color: #999ea4;
+    font-size: 14px;
+    visibility: hidden;
+    cursor: pointer;
+
+    &:hover {
+      color: #0cbf9f;
+    }
+  }
+
+  .everyListMain {
+    position: relative;
+    width: 230px;
+    height: 100px;
+    margin-right: 16px;
+    margin-bottom: 16px;
+    padding: 12px;
+    background: #f7f8f9;
+    border-radius: 8px;
+
+    &:hover {
+      .closeIcon {
+        visibility: initial;
+      }
+    }
+
+    .titleMain {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 32px;
+      font-weight: 500;
+
+      .titleIcon {
+        color: #b5b8bb;
+        font-size: 16px;
+        cursor: pointer;
+
+        &:hover {
+          color: #0cbf9f;
+        }
+      }
+    }
+
+    .emission {
+      margin-top: 10px;
+    }
+
+    .ant-input-number-disabled .ant-input-number-input {
+      color: #343a40;
+    }
+  }
+
+  .activeListMain {
+    background: #eeeff0;
+
+    .titleIcon {
+      color: #0cbf9f !important;
+    }
+  }
+
+  .addListMain {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0cbf9f;
+    font-weight: 500;
+    background: #fff;
+    border: 1px dashed #d2d6da;
+    cursor: pointer;
+
+    .addIcon {
+      margin-right: 4px;
+      font-size: 16px;
+    }
+
+    &:hover {
+      border-color: #0cbf9f;
+    }
+  }
+}
+
+.propveContent {
+  .btnMain {
+    display: flex;
+    justify-content: end;
+    margin-top: 12px;
+
+    .everyBtn {
+      display: flex;
+      align-items: center;
+      height: 24px;
+      padding: 3px 8px;
+      font-size: 12px;
+      text-align: center;
+
+      &:first-child {
+        margin-right: 8px;
+      }
+    }
+  }
+}

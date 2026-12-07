@@ -1,0 +1,690 @@
+.page {
+  min-height: calc(100vh - 136px);
+  margin: -16px;
+  color: #14373a;
+  background: #f3f7f6;
+}
+
+.publicPage {
+  min-height: 100vh;
+  margin: 0;
+}
+
+.publicHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+  padding: 0 32px;
+  background: #fff;
+  border-bottom: 1px solid #dce8e6;
+}
+
+.brandMark {
+  color: #173b3d;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.02em;
+}
+
+.readOnlyTag,
+.scopeTag {
+  margin: 0;
+  padding: 3px 10px;
+  color: #087b70;
+  font-weight: 600;
+  background: #effaf8;
+  border: 1px solid #b8e5df;
+  border-radius: 14px;
+}
+
+.content {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1560px;
+  margin: 0 auto;
+  padding: 28px;
+}
+
+.backButton {
+  height: 32px;
+  margin: 0 0 12px -8px;
+  padding: 0 8px;
+  color: #506a6c;
+}
+
+.hero {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 20px;
+
+  h1 {
+    margin: 0;
+    color: #102f30;
+    font-weight: 700;
+    font-size: 28px;
+    line-height: 38px;
+  }
+
+  p {
+    margin: 8px 0 0;
+    color: #526d70;
+    font-size: 14px;
+  }
+}
+
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.rangeControls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.rangeButton {
+  border-radius: 7px;
+
+  &:global(.ant-btn-primary) {
+    background: #08756c;
+    border-color: #08756c;
+  }
+}
+
+.loadingPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+  justify-content: center;
+  min-height: 520px;
+  background: #fff;
+  border: 1px solid #dfe9e7;
+  border-radius: 14px;
+
+  span {
+    color: #718789;
+    font-size: 13px;
+  }
+}
+
+.summaryStrip {
+  display: flex;
+  align-items: stretch;
+  margin-bottom: 16px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #dce8e6;
+  border-radius: 14px;
+  box-shadow: 0 8px 26px rgb(24 70 67 / 5%);
+}
+
+.linkSummary {
+  display: flex;
+  flex: 1.45;
+  gap: 14px;
+  align-items: center;
+  min-width: 430px;
+  padding: 20px;
+  border-right: 1px solid #e4edeb;
+}
+
+.summaryIcon {
+  display: flex;
+  flex: 0 0 42px;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  color: #078f82;
+  font-size: 19px;
+  background: #e9f8f5;
+  border-radius: 12px;
+}
+
+.linkCopy {
+  flex: 1;
+  min-width: 0;
+
+  span {
+    display: block;
+    margin-bottom: 4px;
+    color: #566f72;
+    font-size: 12px;
+  }
+
+  strong {
+    display: block;
+    overflow: hidden;
+    color: #315459;
+    font-size: 13px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+
+.businessSummary {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(3, minmax(130px, 1fr));
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 84px;
+    padding: 16px 20px;
+    border-right: 1px solid #e4edeb;
+  }
+
+  span {
+    margin-bottom: 5px;
+    color: #566f72;
+    font-size: 12px;
+  }
+
+  strong {
+    color: #183f42;
+    font-size: 20px;
+    line-height: 28px;
+    white-space: nowrap;
+  }
+}
+
+.channelBusinessSummary {
+  grid-template-columns: repeat(4, minmax(130px, 1fr));
+}
+
+.shareButton {
+  align-self: center;
+  min-width: 120px;
+  height: 40px;
+  margin: 0 20px;
+  color: #078f82;
+  border-color: #9bd9d1;
+  border-radius: 8px;
+}
+
+.metricGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.metricCard {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  min-height: 112px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #dfe9e7;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgb(24 70 67 / 4%);
+}
+
+.metricIcon {
+  display: flex;
+  flex: 0 0 44px;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  font-size: 18px;
+  border-radius: 12px;
+}
+
+.metricIcon_green {
+  color: #078f82;
+  background: #e7f8f4;
+}
+
+.metricIcon_blue {
+  color: #5579dd;
+  background: #edf2ff;
+}
+
+.metricIcon_amber {
+  color: #bd7723;
+  background: #fff4df;
+}
+
+.metricIcon_violet {
+  color: #7d63c8;
+  background: #f2edff;
+}
+
+.metricCopy {
+  flex: 1;
+  min-width: 0;
+}
+
+.metricLabel {
+  margin-bottom: 5px;
+  color: #526a6d;
+  font-size: 13px;
+}
+
+.metricHelper {
+  overflow: hidden;
+  color: #5f777a;
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.metricValue {
+  color: #173d40;
+  font-size: 26px;
+  line-height: 34px;
+  white-space: nowrap;
+}
+
+.chartCard,
+.funnelCard,
+.retentionCard {
+  margin-bottom: 16px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #dfe9e7;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgb(24 70 67 / 4%);
+}
+
+.retentionBody {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 30px 28px 34px;
+}
+
+.retentionRow {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) minmax(280px, 2fr) 72px;
+  gap: 20px;
+  align-items: center;
+}
+
+.retentionCopy {
+  min-width: 0;
+
+  strong,
+  span {
+    display: block;
+  }
+
+  strong {
+    margin-bottom: 4px;
+    color: #31575a;
+    font-size: 14px;
+  }
+
+  span {
+    color: #60777a;
+    font-size: 12px;
+  }
+}
+
+.retentionTrack {
+  height: 14px;
+  overflow: hidden;
+  background: #edf4f2;
+  border-radius: 999px;
+
+  span {
+    display: block;
+    min-width: 2px;
+    height: 100%;
+    background: linear-gradient(90deg, #18b79e 0%, #06a68e 100%);
+    border-radius: inherit;
+  }
+}
+
+.retentionValue {
+  color: #08756c;
+  font-size: 18px;
+  text-align: right;
+}
+
+.sectionHeader {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 20px 22px 15px;
+  border-bottom: 1px solid #edf2f1;
+
+  h2 {
+    margin: 0;
+    color: #173b3d;
+    font-size: 17px;
+    line-height: 24px;
+  }
+
+  p {
+    margin: 5px 0 0;
+    color: #60777a;
+    font-size: 12px;
+  }
+}
+
+.updatedAt {
+  color: #60777a;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.chartBody {
+  min-height: 360px;
+  padding: 22px 22px 8px;
+}
+
+.definitionBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 14px 22px;
+  color: #5b7376;
+  font-size: 12px;
+  line-height: 20px;
+  background: #fbfdfc;
+  border-top: 1px solid #edf2f1;
+
+  strong {
+    color: #365b5d;
+  }
+}
+
+.funnelBody {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  min-height: 340px;
+  padding: 30px 24px 24px;
+}
+
+.funnelStage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 280px;
+  height: 52px;
+  padding: 0 54px;
+  color: #174b4b;
+  transition: width 180ms ease;
+
+  span {
+    margin-right: 8px;
+    font-size: 13px;
+  }
+
+  strong {
+    font-size: 14px;
+  }
+}
+
+.funnelStage_1 {
+  background: #d8f1ec;
+}
+
+.funnelStage_2 {
+  background: #b9e7df;
+}
+
+.funnelStage_3 {
+  background: #8fd9cd;
+}
+
+.funnelStage_4 {
+  background: #63caba;
+}
+
+.funnelStage_5 {
+  color: #fff;
+  background: #08756c;
+}
+
+.identityResults {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0 22px 20px;
+
+  > div {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    min-height: 54px;
+    padding: 12px 16px;
+    color: #0d7568;
+    background: #f3fbf9;
+    border: 1px solid #cbe9e4;
+    border-radius: 10px;
+  }
+
+  span {
+    color: #526a6d;
+  }
+
+  strong {
+    margin-left: auto;
+    font-size: 18px;
+  }
+
+  > div:last-child {
+    color: #4862af;
+    background: #f6f8ff;
+    border-color: #dbe2f7;
+  }
+}
+
+.scopeNote {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 0 12px;
+  color: #506d6b;
+  font-size: 12px;
+}
+
+.shareModalBody {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 4px;
+}
+
+.shareUrlBox {
+  padding: 16px;
+  background: #f8fbfa;
+  border: 1px solid #dce8e6;
+  border-radius: 10px;
+
+  .shareUrlLabel {
+    display: block;
+    margin-bottom: 8px;
+    color: #31585a;
+    font-weight: 600;
+  }
+
+  > span {
+    display: block;
+    margin-top: 8px;
+    color: #5f7477;
+    font-size: 12px;
+  }
+}
+
+.shareActions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+@media (max-width: 1180px) {
+  .summaryStrip {
+    flex-wrap: wrap;
+  }
+
+  .linkSummary {
+    flex-basis: 100%;
+    border-right: 0;
+    border-bottom: 1px solid #e4edeb;
+  }
+
+  .businessSummary {
+    flex: 1 1 70%;
+  }
+}
+
+@media (max-width: 900px) {
+  .content {
+    padding: 20px;
+  }
+
+  .hero,
+  .rangeControls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .rangeControls {
+    justify-content: flex-start;
+  }
+
+  .metricGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .publicHeader {
+    height: 62px;
+    padding: 0 16px;
+  }
+
+  .content {
+    padding: 16px;
+  }
+
+  .hero h1 {
+    font-size: 23px;
+    line-height: 32px;
+  }
+
+  .rangeControls :global(.ant-picker) {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .rangeButton {
+    min-height: 44px;
+  }
+
+  .summaryStrip,
+  .businessSummary {
+    display: block;
+  }
+
+  .linkSummary {
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .linkCopy {
+    min-width: calc(100% - 60px);
+  }
+
+  .linkSummary > :global(.ant-btn) {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .businessSummary > div {
+    min-height: 72px;
+    border-right: 0;
+    border-bottom: 1px solid #edf2f1;
+  }
+
+  .shareButton {
+    width: calc(100% - 32px);
+    min-height: 44px;
+    margin: 16px;
+  }
+
+  .metricGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .metricCard {
+    min-height: 96px;
+  }
+
+  .metricValue {
+    font-size: 22px;
+  }
+
+  .sectionHeader {
+    flex-direction: column;
+  }
+
+  .chartBody {
+    min-height: 300px;
+    padding: 14px 8px 4px;
+  }
+
+  .funnelBody {
+    min-height: 300px;
+    padding-inline: 10px;
+  }
+
+  .funnelStage {
+    min-width: 220px;
+    height: 48px;
+    padding: 0 34px;
+  }
+
+  .identityResults {
+    grid-template-columns: 1fr;
+  }
+
+  .retentionBody {
+    gap: 24px;
+    padding: 24px 18px;
+  }
+
+  .retentionRow {
+    grid-template-columns: 1fr auto;
+    gap: 10px 14px;
+  }
+
+  .retentionTrack {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .retentionValue {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .definitionBar {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .funnelStage {
+    transition: none;
+  }
+}

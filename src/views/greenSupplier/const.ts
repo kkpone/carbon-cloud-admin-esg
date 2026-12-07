@@ -1,0 +1,20 @@
+export enum PAGETAYPE {
+  EDIT = 'edit',
+  SHOW = 'show',
+  ADD = 'add',
+}
+export const PAGETAYPE_LABLE = {
+  [PAGETAYPE.ADD]: '新增',
+  [PAGETAYPE.SHOW]: '查看',
+  [PAGETAYPE.EDIT]: '编辑',
+};
+export enum REDUCTIONCATEGORYTYPE {
+  MATERIAL = 0,
+  GOODS = 1,
+  TECHNOLOGY = 2,
+}
+export const REDUCTIONCATEGORYTYPE_LABLE = {
+  [REDUCTIONCATEGORYTYPE.MATERIAL]: '减排材料',
+  [REDUCTIONCATEGORYTYPE.GOODS]: '减排商品',
+  [REDUCTIONCATEGORYTYPE.TECHNOLOGY]: '减排技术',
+};

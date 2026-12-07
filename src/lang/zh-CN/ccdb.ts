@@ -1,0 +1,33 @@
+export default {
+  stripFactor: '条因子',
+  myCollection: '我的收藏',
+  ccdBs: 'CCDB的优势',
+  databaseHighlights: '数据库亮点',
+  popularSearchReasons: '热门搜索因子',
+  integratingGlobalCarbon:
+    '整合全球碳排放因子信息，助力组织、企业、个人迈向净零排放',
+  inCcdb: 'CCDB中国碳数据库',
+  publishCountryOr: '发布国家或组织',
+  publishingInstitutionOr: '发布机构或出版社',
+  searchResult: '搜索结果',
+  numberOfReplicationFactors: '复制因子数值和名称',
+  youHaveNotSubscribedYet:
+    '您尚未订阅该产品，请留下您的信息，客户顾问将会尽快联系您，谢谢!',
+  contactEmail: '联系邮箱',
+  nationalOrganization: '国家/组织',
+  sourceAnalogy: '来源类别',
+  noMoreDataAvailable: '无更多数据',
+  pleaseEnterTheKey: '请输入关键词，如：煤炭',
+  recentSearches: '最近搜索',
+  searchCollectFactor: '搜索已收藏因子',
+  cancelBookmarking: '取消收藏成功',
+  collectionSuccessful: '收藏成功',
+  factorDemandReversal: '因子需求反馈',
+  ifYouAreNotSatisfied: '如未满足您的因子需求，请',
+  feedback: '反馈',
+  encryptDataPoints: '加密数据',
+  leaveYourLetterBehind:
+    '留下您的信息和需求，我们的碳管理专家会在24小时内联系您。',
+  pleaseEnterTheFactor: '请输入因子行业、产品分类等相关需求信息',
+  requiredFactors: '需要的因子信息',
+};

@@ -1,0 +1,21 @@
+.wrapper {
+  flex: 1 1 auto;
+
+  && {
+    padding-bottom: 0;
+  }
+
+  .tableHeader {
+    text-align: right;
+  }
+
+  :global(.tr-search),
+  :global(.tr-table-wrapper) {
+    margin-bottom: 0;
+    padding: 0;
+
+    :global(.fr-label-row) {
+      width: auto !important;
+    }
+  }
+}

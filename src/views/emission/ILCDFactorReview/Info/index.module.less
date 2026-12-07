@@ -1,0 +1,120 @@
+.wrapper {
+  background: #fff;
+  border-radius: 4px;
+  padding: 0 24px;
+  margin-bottom: @GlobaFormActionsHeight;
+
+  .headerInfo {
+    padding: 16px 0 12px;
+    border-bottom: 1px solid #f0f0f0;
+
+    :global {
+      .ant-descriptions-item-label {
+        color: #6c757d;
+        font-size: 14px;
+        font-weight: 400;
+      }
+      .ant-descriptions-item-content {
+        font-size: 14px;
+        color: #343a40;
+        min-width: 0;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+    }
+  }
+
+  .tabRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0 0;
+  }
+
+  .tabContent {
+    padding-top: 8px;
+
+    :global {
+      .ant-table-cell-fix-right,
+      .ant-table-cell-fix-left {
+        z-index: 0;
+      }
+    }
+  }
+
+  .referenceNameWrapper {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    .referenceFlag {
+      flex-shrink: 0;
+      padding: 2px 6px;
+      color: @primary-color;
+      border-radius: 4px;
+      border: 1px solid @primary-color;
+      font-size: 12px;
+    }
+  }
+
+  .flowNameText {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .mainWrapper {
+    width: 100%;
+
+    .actionButtonsWrapper {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 8px 0;
+    }
+
+    .tableWrapper {
+      margin-bottom: 24px;
+
+      h3 {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #343a40;
+      }
+    }
+
+    .lciaMethodWrapper {
+      margin-bottom: 24px;
+
+      h3 {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #343a40;
+      }
+    }
+  }
+
+  .basicInfoWrapper {
+    :global {
+      .ant-formily-grid-layout > div,
+      .ant-formily-item,
+      .ant-formily-item-control,
+      .ant-formily-item-control-content,
+      .ant-form-text {
+        min-width: 0;
+      }
+
+      .ant-form-text {
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+      }
+    }
+  }
+}

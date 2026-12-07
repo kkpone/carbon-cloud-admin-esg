@@ -1,0 +1,275 @@
+@import '@styles/variable.module.less';
+
+div:has(.AIReportTemplate) {
+  background: #f8f8f8;
+}
+
+.AIReportTemplate {
+  background: #f8f8f8;
+
+  &&& {
+    padding: 0;
+  }
+}
+
+.AIReportTemplateHeader {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  height: 56px;
+  background: #fff;
+  position: sticky;
+  top: 50px;
+  z-index: 100;
+}
+
+.categoryTree {
+  position: fixed;
+  top: 163px;
+  left: 233px;
+  :global {
+    .ant-tree {
+      width: 255px;
+      background: transparent;
+    }
+  }
+}
+
+.AIReportTemplateContent {
+  padding-top: 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.template {
+  width: 896px;
+  padding: 0 24px 24px;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.templateBtn {
+  margin-right: 16px;
+}
+
+.groupContent,
+.questionContent {
+  width: 100%;
+  padding: 24px 0;
+  display: flex;
+  border-bottom: 1px solid var(--line-border-2, #ebedf0);
+}
+
+.questionContent {
+  padding-left: 56px;
+}
+
+.numberInput {
+  width: 80px;
+  margin-right: 4px;
+}
+
+.titleInput,
+.questionTitleInput {
+  display: inline-block;
+  width: calc(100% - 84px);
+  margin-bottom: 0;
+}
+
+.questionTitleInput {
+  width: calc(100% - 208px);
+}
+
+.typeSelect {
+  width: 120px;
+  margin-left: 4px;
+}
+
+.infoInput {
+  margin-top: 4px;
+}
+
+.questionInfo {
+  margin-right: 16px;
+  flex: 1;
+}
+
+.questionOperate {
+  margin-right: 16px;
+  width: 32px;
+}
+
+.operateBtn {
+  .caption-s();
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+
+  &:nth-of-type(n + 2) {
+    margin-top: 16px;
+  }
+}
+
+.operateText {
+  margin-top: 4px;
+}
+
+.addContent {
+  display: flex;
+  align-items: center;
+  height: 32px;
+}
+
+.questionAddContent {
+  justify-content: space-between;
+}
+
+.addBtn {
+  .body-m-b();
+
+  margin-right: 16px;
+  color: @green7;
+  cursor: pointer;
+}
+
+.optionBtn {
+  display: inline-block;
+  margin-top: 8px;
+  font-weight: 400;
+}
+
+.addIcon {
+  margin-right: 4px;
+}
+
+.questionExtraContent {
+  margin-top: 8px;
+}
+
+.questionExtraItem {
+  margin-right: 8px;
+  display: inline-block;
+  width: 180px;
+}
+
+.questionExtraInput {
+  margin-right: 4px;
+  width: 180px;
+}
+
+.deleteIcon {
+  margin-right: 8px;
+  cursor: pointer;
+  color: @red6;
+}
+
+.questionOption {
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  height: 32px;
+}
+
+.questionOptionInput {
+  width: 180px;
+  margin-right: 8px;
+}
+
+.columnOperate {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+}
+
+.columnOperateIcon {
+  margin-right: 4px;
+}
+
+.columnOperateBtn {
+  .caption-s();
+
+  margin-left: 8px;
+  display: flex;
+  padding: 1px 12px;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  background: @gray1;
+  border-radius: 100px;
+}
+
+.questionTableColumn {
+  display: flex;
+  align-items: center;
+}
+
+.deleteColumnBtn {
+  margin-left: 4px;
+}
+
+.questionTable {
+  margin: 8px 0;
+}
+
+.tableRow {
+  display: flex;
+  align-items: center;
+}
+
+.tableRowTitleInput {
+  margin-right: 8px;
+  width: 160px;
+}
+
+.logicItem {
+  margin-bottom: 24px;
+  display: flex;
+}
+
+.logicTitle {
+  .body-l-b();
+
+  margin-right: 12px;
+  width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.logicContent {
+  flex: 1;
+}
+
+.questionReactionContent {
+  padding: 16px;
+  border-radius: 4px;
+  background: @gray1;
+}
+
+.questionReactionCascader {
+  min-width: 272px;
+}
+
+.questionReactionSelect {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.drawerFooter {
+  display: flex;
+  justify-content: center;
+}
+
+.drawerConfirmBtn {
+  margin-left: 8px;
+}
+
+.tableBtn {
+  display: inline-block;
+  margin-right: 8px;
+  cursor: pointer;
+  color: @green7;
+}

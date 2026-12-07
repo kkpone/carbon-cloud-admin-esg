@@ -1,0 +1,58 @@
+.wrapper {
+  && {
+    display: flex;
+    flex: 1 1 100%;
+    flex-flow: column;
+    padding: 0;
+    background-color: @layoutCenterBgColor;
+  }
+
+  .card {
+    :global(.ant-card-body) {
+      padding: 20px 20px 0;
+    }
+  }
+
+  .form {
+    display: flex;
+    flex-wrap: wrap;
+
+    &Item {
+      width: 320px;
+      margin-right: 20px;
+      margin-bottom: 14px;
+
+      :global(.ant-row) {
+        flex-flow: row nowrap;
+      }
+    }
+  }
+
+  .tableActions {
+    display: flex;
+    justify-content: space-between;
+
+    .mainActions {
+      display: flex;
+
+      .actionItem {
+        margin-left: 31px;
+        cursor: pointer;
+      }
+    }
+  }
+
+  .icon {
+    margin-right: 9px;
+    color: @primary-color;
+  }
+
+  .bottomCard {
+    flex: 1 1 100%;
+    margin-top: 14px;
+
+    :global(.ant-card-body) {
+      padding: 16px;
+    }
+  }
+}

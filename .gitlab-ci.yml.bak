@@ -1,0 +1,101 @@
+# carboncloud_new: 8003 /data/www/carbon_cloud_new/
+# build only on branch dev、test、master
+variables:
+  PROJECTNAMES: "碳迹云运营平台平台（new）"
+  GITLAB_SSH_BASE: "git@gitlab-py.tzj.pub:fe/new-carbon-cloud-admin.git"
+  GIT_STRATEGY: clone
+  BRANCH_SERVER_IP_dev: "192.168.1.67"
+  REMOTE_SERVER_dev: "gitlab-runner@$BRANCH_SERVER_IP_dev:/data/www/carbon_cloud_new/"
+  # 测试域名，根据线上需求调整
+  BRANCH_SERVER_HOST_dev: 'www.carbonstop.net'
+  # 正式 环境变量直接替换测试即可，变量名后缀为 _master
+  REMOTE_SERVER_master: ""
+
+  FRONTEND_SERVER_PORT: "80"
+  # FRONTEND_SERVER: "192.168.1.67:$FRONTEND_SERVER_PORT"
+  FEISHU_BOOT_ERROR_URL: https://open.feishu.cn/open-apis/bot/v2/hook/d382975a-d120-4577-bbea-7c809baba8a2
+  FEISHU_BOOT_SUCCESS_URL: https://open.feishu.cn/open-apis/bot/v2/hook/19ca9302-48a0-4ffe-b5b6-d568ab79bca4
+
+stages: 
+  - build-code
+  - build-failure
+  - build-success-test
+  - build-success-prod
+
+job:
+  stage: build-code
+  # rules:
+  #   - if: $CI_COMMIT_BRANCH == 'dev' || $CI_COMMIT_BRANCH == 'dev_65' || $CI_COMMIT_BRANCH == 'master'
+  # only:
+  #   - master
+  only:
+    variables:
+      - $CI_COMMIT_MESSAGE =~ /^build:.*/
+      - $CI_COMMIT_BRANCH == 'master'
+
+  script: 
+    - ip addr | grep 192
+    - echo '当前分支为：---------' "$CI_COMMIT_REF_NAME"
+    - git clone "$GITLAB_SSH_BASE"  
+    - git checkout .
+    - echo projectName 'is ------:' $CI_PROJECT_NAME '-------------------'
+    - git checkout "$CI_COMMIT_REF_NAME"
+    - git pull
+    - ls -al
+    - pwd
+    # - pnpm install
+    - echo "$CURRENT_REMOTE"
+    # - yarn "ci_$CI_COMMIT_REF_NAME" || test -d build/static/
+    # - yarn dev || test -d build/static/
+    - ./scripts/deploy.sh $CI_PROJECT_NAME $CI_COMMIT_BRANCH
+    # - CURRENT_REMOTE=\$REMOTE_SERVER_$CI_COMMIT_BRANCH
+    # - eval echo $CURRENT_REMOTE
+    # - eval scp -r ./build "$CURRENT_REMOTE"
+  after_script: 
+    - ls -al
+    - rm -rf ./node_modules
+  tags:
+    - build
+  artifacts:
+    name: "$CI_COMMIT_REF_NAME"
+    paths:
+      - build/
+
+
+job-failure:
+  stage: build-failure
+  when: on_failure
+  variables:
+    branch: $CI_COMMIT_REF_NAME
+    projectName: $CI_PROJECT_NAME
+    feishu_token: $FEISHUTOKEN
+  script:
+    - echo "$branch $projectName 失败"
+    - "curl -X POST --header \"Content-Type: application/json\" --data \"{\\\"msg_type\\\": \\\"text\\\", \\\"content\\\": \\\"{\\\\\\\"text\\\\\\\": \\\\\\\"test-${projectName}项目-${branch}分支-部署失败,请查看具体信息-${MESSAGE}\\\\\\\"}\\\"}\" ${FEISHU_BOOT_ERROR_URL}"
+  tags:
+    - build
+
+# only run when build test env
+job-success-test:
+  stage: build-success-test
+  variables:
+    branch: $CI_COMMIT_REF_NAME
+    projectName: $CI_PROJECT_NAME
+    feishu_token: $FEISHUTOKEN
+  only:
+    variables:
+      - $CI_COMMIT_MESSAGE =~ /^build:.*/
+  #     - $CI_COMMIT_BRANCH == 'dev' || $CI_COMMIT_BRANCH == 'master'
+  script:
+    - echo "$branch $projectName 成功"
+    - echo $CI_COMMIT_MESSAGE
+    - MESSAGE=`eval echo $CI_COMMIT_MESSAGE | sed 's/\\n//g' | sed 's/://g'`
+    - echo $MESSAGE
+    - SERVER_HOST_NAME=`echo $CI_PROJECT_NAME'-'$CI_COMMIT_BRANCH`
+    - echo SERVER_HOST_NAME $SERVER_HOST_NAME
+    - FRONTEND_SERVER=`echo "http://$SERVER_HOST_NAME.carboncloud.com"`
+    - "curl -X POST --header \"Content-Type: application/json\" --data \"{\\\"msg_type\\\": \\\"text\\\", \\\"content\\\": \\\"{\\\\\\\"text\\\\\\\": \\\\\\\"${PROJECTNAMES}--${FRONTEND_SERVER}  新碳迹云--prod-${projectName}项目-${branch}分支-成功部署,注释信息------${MESSAGE}-----------\\\\\\\"}\\\"}\" ${FEISHU_BOOT_SUCCESS_URL}"
+  when: on_success
+  tags:
+    - build
+

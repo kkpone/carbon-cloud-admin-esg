@@ -1,0 +1,19 @@
+/** select & cascader 共用样式 */
+
+.selectReadonly {
+  &&& :global(.ant-select-selector) {
+    color: @text-color;
+    background-color: @readOnlyInputStyle;
+    border: none;
+  }
+
+  :global(.ant-select-arrow) {
+    display: none;
+  }
+}
+
+.selectDisabled {
+  &&& :global(.ant-select-selector) {
+    color: @input-placeholder-color;
+  }
+}

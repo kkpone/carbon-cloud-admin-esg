@@ -1,0 +1,69 @@
+.rules {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  p {
+    margin: 0;
+    line-height: 1.7;
+  }
+}
+
+.panel {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.readiness {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: #f6f9fa;
+  border: 1px solid #e5ecee;
+  border-radius: 8px;
+  padding: 16px 20px;
+}
+.readiness p {
+  margin: 8px 0 0;
+  color: #73858c;
+  line-height: 1.7;
+  font-size: 12px;
+}
+.readiness > div {
+  min-width: 0;
+  flex: 1 1 300px;
+}
+.statuses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 12px;
+}
+.statuses > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.policyCards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.policy {
+  padding: 16px 20px;
+  border: 1px solid #e5ecee;
+  border-radius: 8px;
+}
+.policy h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.policy p {
+  margin: 0;
+  color: #63777e;
+  line-height: 1.8;
+}

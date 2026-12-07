@@ -1,0 +1,339 @@
+.addProduct{
+    background-color: white;
+    min-height: 100vh;
+    padding: 15px 10px 80px 10px;
+}
+.saveBtn{
+    position:fixed;
+    bottom: 0;
+    width: 100%;
+    height: 60px;
+    background-color: white;
+    right: 0;
+    margin: 0;
+    .saveButton{
+        position: absolute;
+        right:20px;
+    }
+}
+// 新增工艺流程弹窗
+.Configuration{
+    .Configuration_submit{
+            position: absolute;
+            right: 0px;
+    }
+    .Configuration_submit_submit{
+        right: 80px;
+    }
+}
+// 编辑工艺流程
+.EditLca{
+    width: 100%;
+    background-color: white;
+    padding-bottom: 70px;
+}
+.ant-tree .ant-tree-treenode-disabled .ant-tree-node-content-wrapper{
+    color: black;
+}
+.config_edit{
+    display: flex;
+    width: 30%;
+    margin: 0px;
+    padding: 0px;
+    li{
+        list-style: none;
+        width: 80px;
+       height: 34px;
+       display: flex;
+       justify-content: center;
+       align-items: center;
+        background: #FFFFFF;
+        border: 1px solid rgba(0,0,0,0.10);
+        text-align: center;
+        box-shadow: 0 1px 1px 0 rgba(0,0,0,0.06), inset 0 -1px 0 0 rgba(0,0,0,0.06);
+        border-radius: 20px;
+        cursor: pointer;
+        margin-right: 10px;
+    }
+    .active{
+        color:#09C199;
+        border-color: #09C199;
+    }
+}
+.AddConfig{
+    width: 100%;
+    margin-bottom: 60px;
+    background-color: white;
+    .AddConfig_Form{
+        display: flex;
+        flex: 1;
+        // justify-content:space-between;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+    .AddConfig_Form{
+    }
+    .addmsg_submit{
+       position: fixed;
+       width: 100%;
+       right: 0;
+       background-color: white;
+       bottom: 0;
+       height: 60px;
+       display: flex;
+       align-items: center;
+       padding: 16px;
+       box-sizing: border-box;
+       justify-content: flex-end;
+       .button{
+           border-radius: 4px;
+           width: 80px;
+           height: 34px;
+       }
+       .addmsg_submit_primary{
+           margin-left: 10px;
+       }
+    }
+}
+.flex_between{
+    display: flex;
+    align-items: center;
+}   
+.unit_margin{
+    margin-right: 3%;
+}
+.AddInput{
+    width: 100%;
+}
+.AddConfig_Form{
+    .addList{
+        // padding-right: 60px;
+        width: 31.3%;
+        // margin-right: 60px;
+    }
+    .addList_Input>.ant-input{
+        border-radius: 4px;
+    }
+   
+    .addList:nth-of-type(2),.addList:nth-of-type(5){
+        margin: 0 3%;
+    }
+}
+.SearchIpt{
+    display: flex;
+    align-items: center;
+    .ipt{
+        width:62.5%;
+        border-radius: 4px;
+    }
+    .icontip{
+margin-left: 1%;
+color: #09C199;
+line-height: 32px;
+cursor: pointer;
+font-size: 14px;
+.icontip-icon{
+    margin-right: 8px;
+}
+    }
+}
+// 筛选来源区域
+.search_bottom_20{
+    margin: 20px 0 0 0;
+}
+// require区域
+.addList_bottom_8{
+    padding-bottom: 8px;
+}
+.addList_require{
+    font-family: PingFangSC-Regular;
+font-weight: Regular;
+font-size: 14px;
+color: #333333;
+display: inline-block;
+}
+.addList_require_red{
+color: #ED5555;
+margin-right: 4px;
+}
+.searchSelect{
+    width: 100%;
+}
+.searchSelect_list{
+    width: 31.3%;
+}
+.searchSelect_list:nth-of-type(2){
+    margin: 0 3%;
+}
+th.table_bg,th.ant-table-cell{
+    background-color: #F2F5F5 !important;
+    border-top: 1px solid #09C199;
+}
+.ModelDetail{
+    .content{
+        width: 100vw;
+        height: 100vh;
+        background-color: rgba($color: #000000, $alpha: 0.6);
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 12;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        .content_center{
+            width: 424px;
+            background: #FFFFFF;
+            box-shadow: 0 4px 60px 0 rgba(0,0,0,0.08);
+            border-radius: 6px;
+            padding: 20px 20px 0px 20px;
+            box-sizing: border-box;
+        }
+    }
+    .title{
+        font-family: PingFangSC-Medium;
+font-weight: Medium;
+font-size: 18px;
+margin-bottom: 20px;
+color: #333333;
+display: flex;
+justify-content: space-between;
+    }
+    .title_icon{
+        color: #9999;
+        cursor: pointer;
+    }
+    .ModelSave{
+        .ant-form-item-control-input-content{
+            display: flex;
+            justify-content: flex-end;
+            .btn{
+                width: 80px;
+                height:34px;
+                border-radius: 4px;
+            }
+            .save{
+                margin-left:10px ;
+            }
+        }
+    }
+
+}
+.headline{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    .title{
+        font-family: PingFangSC-Medium;
+font-weight: Medium;
+font-size: 16px;
+color: #333333;
+    }
+    .addBtn{
+        width: 88px;
+        height: 34px;
+        background: #09C199;
+        border-radius: 4px;
+    }
+}
+.headlineName{
+    font-family: PingFangSC-Medium;
+font-weight: Medium;
+font-size: 16px;
+color: #333333;
+margin-bottom: 16px;
+}
+.RootsModel{
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0,0,0,0.5);
+    top: 0;
+    z-index: 10;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    .content{
+        background-color: white;
+        box-sizing: border-box;
+        padding: 20px 20px 0 20px;
+        border-radius: 6px;
+        .con_ul{
+            margin: 0px; padding: 0px;display:flex; 
+            justify-content: space-between;
+            flex-wrap: wrap;
+            width: 430px;
+            .con_ul_li{
+                width: 200px;
+                overflow: hidden;
+                word-wrap:break-word;
+                text-overflow: ellipsis;
+	display: -webkit-box;
+	-webkit-line-clamp: 1;
+	-webkit-box-orient: vertical;
+    margin-bottom: 20px;
+            }
+        }
+        .con_title{
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            .con_title_name{
+                font-family: PingFangSC-Medium;
+font-weight: Medium;
+font-size: 18px;
+color: #333333;
+            }
+            .con_title_icon{
+                font-size: 16px;
+                color: #b8b6b6;
+                cursor: pointer;
+            }
+        }
+    }
+    .rootsipt{
+        width: 292px;
+        height: 34px;
+        border-radius: 4px;
+    }
+    .submit{
+        .ant-form-item-control-input-content{
+            display: flex;
+            justify-content: flex-end
+        }
+        button{
+            width: 80px;
+            height: 34px;
+            border-radius: 4px;
+        }
+        button:nth-of-type(2){
+            margin-left: 10px;
+        }
+    }
+    .otherSubmit{
+        padding: 20px 0;
+            display: flex;
+            justify-content: flex-end;
+            button{
+                border-radius: 4px;
+            }
+            button:nth-of-type(2){
+                margin-left: 10px;
+            }
+    }
+}
+.afterBack{
+    background-color: white;
+    position: fixed;
+    width: 100vw;
+    height: 60px;
+    left: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: flex-end;
+    padding-right: 30px;
+    align-items: center;
+}

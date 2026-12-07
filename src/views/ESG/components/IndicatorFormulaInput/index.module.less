@@ -1,0 +1,78 @@
+@import '@styles/variable.module.less';
+
+.unitText {
+  padding: 0 12px;
+  height: calc(100% - 2px);
+  display: flex;
+  align-items: center;
+  border: 1px solid #d9d9d9;
+  border-left: none;
+  border-top-right-radius: 2px;
+  border-bottom-right-radius: 2px;
+  font-size: 12px;
+  background: #f7f8f9;
+}
+
+.select {
+  width: 100%;
+}
+
+.paramRow {
+  margin-top: 8px;
+  display: flex;
+  column-gap: 16px;
+}
+.readOnlyUnitText {
+  border: none;
+}
+
+.dropdownContent {
+  padding: 4px;
+}
+
+.dropdownBlock {
+  margin-bottom: 8px;
+}
+
+.dropdownTitle {
+  .body-m();
+
+  margin-bottom: 4px;
+  color: @gray6;
+}
+
+.operatorContent {
+  display: flex;
+  column-gap: 4px;
+}
+
+.operator {
+  .body-m-b();
+
+  width: 64px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  border: 1px solid #ebedf0;
+  background: #f7f8f9;
+  cursor: pointer;
+}
+
+.param {
+  margin-top: 4px;
+  padding: 4px 8px;
+  height: 32px;
+  line-height: 32px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  border-radius: 4px;
+  color: #343a40;
+  font-size: 14px;
+  &:hover {
+    background: #f7f8f9;
+  }
+}

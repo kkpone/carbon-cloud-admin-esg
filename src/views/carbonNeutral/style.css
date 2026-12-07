@@ -1,0 +1,58 @@
+.comstomform {
+  display: grid;
+  grid-template-columns: 33% 33% 1fr;
+  grid-column-gap: 30px;
+  grid-template-areas: "a1 a2 a3" "a4 a4 a4" "TextAreaA1 TextAreaA1 TextAreaA1" "TextAreaA2 TextAreaA2 TextAreaA2" "TextAreaA3 TextAreaA3 TextAreaA3" "TextAreaA4 TextAreaA4 TextAreaA4" "a5 a6 a7" "TextAreaA5 TextAreaA5 TextAreaA5" "TextAreaA6 TextAreaA6 TextAreaA6";
+}
+.comstomform .TextAreaA1 {
+  grid-area: TextAreaA1;
+}
+.comstomform .TextAreaA2 {
+  grid-area: TextAreaA2;
+}
+.comstomform .TextAreaA3 {
+  grid-area: TextAreaA3;
+}
+.comstomform .TextAreaA4 {
+  grid-area: TextAreaA4;
+}
+.comstomform .TextAreaA5 {
+  grid-area: TextAreaA5;
+}
+.comstomform .TextAreaA6 {
+  grid-area: TextAreaA6;
+}
+.comstomform .a4 {
+  grid-area: a4;
+  width: 100%;
+}
+.comstomform :global(.ant-form-vertical .ant-form-item) {
+  background: red;
+}
+.comstomform :global( .ant-item > .ant-form-item-control > .ant-upload .ant-upload.ant-upload-disabled) {
+  display: none;
+}
+.otherComstomform {
+  display: grid;
+  grid-template-columns: 33% 33% 1fr;
+  grid-column-gap: 30px;
+  grid-template-areas: "a1 a2 a3" "a4 a4 a4" "TextAreaA1 TextAreaA1 TextAreaA1" "TextAreaA2 TextAreaA2 TextAreaA2" "TextAreaA3 TextAreaA3 TextAreaA3" "TextAreaA4 TextAreaA4 TextAreaA4" "a5 a6 a7" "TextAreaA5 TextAreaA5 TextAreaA5" "TextAreaA6 TextAreaA6 TextAreaA6";
+}
+.otherComstomform .TextAreaA1 {
+  grid-area: TextAreaA1;
+}
+.otherComstomform .TextAreaA2 {
+  grid-area: TextAreaA2;
+}
+.otherComstomform .TextAreaA3 {
+  grid-area: TextAreaA3;
+}
+.otherComstomform .TextAreaA4 {
+  grid-area: TextAreaA4;
+}
+.otherComstomform .TextAreaA5 {
+  grid-area: TextAreaA5;
+}
+.otherComstomform .TextAreaA6 {
+  grid-area: TextAreaA6;
+}

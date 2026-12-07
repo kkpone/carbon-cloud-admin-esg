@@ -1,0 +1,15 @@
+.source {
+  display: flex;
+  flex: auto;
+  flex-flow: column;
+  background-color: #fff;
+
+  .searchWrapper {
+    flex: 0 1;
+    margin-bottom: 20px;
+  }
+
+  .addSource {
+    text-align: right;
+  }
+}

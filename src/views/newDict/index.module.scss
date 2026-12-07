@@ -1,0 +1,62 @@
+.dictWrapper {
+  display: flex;
+  flex-flow: column;
+  height: 100%;
+
+  & > div {
+    background-color: #fff;
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    padding: 14px 16px 0;
+
+    .searcher {
+      width: 200px;
+      margin-right: 20px;
+    }
+
+    .searchButton {
+      margin-right: 20px;
+    }
+  }
+
+  .tableWrapper {
+    display: flex;
+    flex-flow: column;
+    height: 100%;
+    padding: 10px 16px 16px;
+    padding-top: 0;
+
+    .table {
+      clear: both;
+      margin-top: 5px;
+    }
+  }
+}
+
+.addDict {
+  align-self: end;
+  padding: 0;
+}
+
+.dictModal {
+  :global(.ant-modal-header) {
+    padding: 20px;
+    border-bottom: none;
+  }
+
+  :global(.ant-modal-body) {
+    padding: 0 20px 24px;
+  }
+
+  :global(.ant-modal-footer) {
+    padding-top: 0;
+    border-top: none;
+  }
+
+  :global(.ant-form-item:last-child) {
+    margin-bottom: 0;
+  }
+}

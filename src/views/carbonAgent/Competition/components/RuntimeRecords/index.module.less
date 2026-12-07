@@ -1,0 +1,10 @@
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  min-width: 0;
+}
+
+.panel :global(.ant-table-cell) {
+  overflow-wrap: anywhere;
+}

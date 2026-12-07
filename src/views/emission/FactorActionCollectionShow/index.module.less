@@ -1,0 +1,136 @@
+.wrapper {
+  && {
+    display: flex;
+    flex: 1 1 100%;
+    flex-flow: column;
+    padding: 0;
+    background-color: @layoutCenterBgColor;
+  }
+
+  .card {
+    :global(.ant-card-body) {
+      padding: 20px 20px 0;
+    }
+
+    & + .card {
+      margin-top: 14px;
+    }
+
+    &.tabsCard {
+      :global(.ant-card-body) {
+        padding: 0 20px 20px;
+      }
+    }
+  }
+
+  .form {
+    display: flex;
+    flex-wrap: wrap;
+
+    &Item {
+      width: 320px;
+      margin-right: 20px;
+    }
+  }
+
+  .searchContent {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px 30px;
+
+    .numbersItem:not(.numbersItem:nth-child(4n))::after {
+      position: absolute;
+      top: 50%;
+      right: 0;
+      width: 1px;
+      height: 50px;
+      border-right: 1px solid @borderColor2;
+      transform: translateY(-50%);
+      content: '';
+    }
+  }
+
+  .numbersItem {
+    position: relative;
+
+    .title {
+      color: @text-color-2;
+      font-size: 14px;
+      line-height: 22px;
+    }
+
+    .number {
+      margin-top: 8px;
+      color: @text-color;
+      font-weight: 500;
+      font-size: 28px;
+      font-family: 'HarmonyOS_Sans_Medium';
+      line-height: 38px;
+    }
+  }
+
+  .cardWrapper {
+    display: flex;
+    flex: 1 1 auto;
+    height: 100%;
+
+    .card {
+      flex: 1 1 auto;
+      margin: 0;
+      padding: 20px;
+      overflow: hidden;
+
+      & + .card {
+        margin-left: 14px;
+      }
+
+      &.tend {
+        flex: 1 1 calc(50% - 7px);
+        padding-right: 0;
+
+        :global(.ant-card-body) {
+          padding: 0;
+        }
+      }
+
+      &.ranksCard {
+        flex: 0 0 416px;
+      }
+    }
+  }
+
+  .ranksCard,
+  .quota {
+    padding: 16px 20px 20px;
+
+    :global(.ant-card-body) {
+      padding: 0;
+    }
+
+    &.quota {
+      flex: 1 1 calc(50% - 7px);
+      margin-left: 14px;
+
+      .topWrapper {
+        display: flex;
+        justify-content: space-between;
+      }
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .input {
+      display: flex;
+      align-items: center;
+
+      input {
+        width: 100px;
+      }
+    }
+  }
+}

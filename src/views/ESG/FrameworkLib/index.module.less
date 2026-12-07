@@ -1,0 +1,95 @@
+.pageWrapper {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 140px);
+  min-height: 480px;
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  :global {
+    .ant-pro-table {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .ant-pro-table > .ant-pro-table-search {
+      flex: 0 0 auto;
+      margin-bottom: 12px;
+    }
+
+    .ant-pro-table > .ant-pro-card:not(.ant-pro-table-search) {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .ant-pro-table > .ant-pro-card:not(.ant-pro-table-search) > .ant-pro-card-body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+      padding-bottom: 16px;
+    }
+
+    .ant-table-wrapper {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .ant-table-wrapper .ant-spin-nested-loading,
+    .ant-table-wrapper .ant-spin-container {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .ant-table-wrapper .ant-table {
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .ant-table-wrapper .ant-table-pagination.ant-pagination {
+      flex: 0 0 auto;
+      margin: 12px 0 0;
+    }
+  }
+}
+
+.logoCell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logoImg {
+  border-radius: 6px;
+  object-fit: contain;
+  background: @lightGray;
+  cursor: pointer;
+}
+
+.operateColumn {
+  display: flex;
+  align-items: center;
+  column-gap: 12px;
+  white-space: nowrap;
+
+  :global {
+    .ant-btn {
+      padding: 0;
+      height: 22px;
+    }
+  }
+}
+
+.frameworkName {
+  font-weight: 500;
+  color: @mainDark;
+}

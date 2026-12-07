@@ -1,0 +1,25 @@
+.formilySelectAndButtonWrapper {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8px;
+
+  :global {
+    .ant-select {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .ant-select-selection-item,
+    .ant-select-selection-placeholder {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .ant-select-selector {
+      overflow: hidden;
+    }
+  }
+}

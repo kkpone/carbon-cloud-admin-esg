@@ -1,0 +1,147 @@
+.comstomform {
+    display: grid;
+    grid-template-columns: 33% 33% 1fr;
+    grid-column-gap: 30px;
+    grid-template-areas:
+        "a1 a2 a3"
+        "a4 a8 a9"
+        "a10 a10 a11"
+        "TextAreaA1 TextAreaA1 TextAreaA1"
+        "TextAreaA2 TextAreaA2 TextAreaA2"
+        "TextAreaA3 TextAreaA3 TextAreaA3"
+        "TextAreaA4 TextAreaA4 TextAreaA4"
+        "a5 a6 a7"
+        "TextAreaA5 TextAreaA5 TextAreaA5"
+        "TextAreaA6 TextAreaA6 TextAreaA6";
+
+    .TextAreaA1 {
+        grid-area: TextAreaA1;
+    }
+
+    .TextAreaA2 {
+        grid-area: TextAreaA2;
+    }
+
+    .TextAreaA3 {
+        grid-area: TextAreaA3;
+    }
+
+    .TextAreaA4 {
+        grid-area: TextAreaA4;
+    }
+
+    .TextAreaA5 {
+        grid-area: TextAreaA5;
+    }
+
+    .TextAreaA6 {
+        grid-area: TextAreaA6;
+    }
+
+    .a4 {
+        grid-area: a4;
+        width: 100%;
+    }
+
+    .a8 {
+        grid-area: a8;
+        width: 100%;
+    }
+
+    .a10 {
+        grid-area: a10;
+        width: 100%;
+    }
+
+    .a11 {
+        grid-area: a11;
+        width: 100%;
+    }
+
+    .a9 {
+        grid-area: a9;
+        width: 100%;
+    }
+
+    :global(.ant-form-vertical .ant-form-item) {
+        background: red;
+    }
+
+    :global(.ant-item > .ant-form-item-control > .ant-upload .ant-upload.ant-upload-disabled) {
+        display: none;
+    }
+}
+
+.otherComstomform {
+    display: grid;
+    grid-template-columns: 33% 33% 1fr;
+    grid-column-gap: 30px;
+    grid-template-areas:
+        "a1 a2 a3"
+        "a4 a4 a4"
+        "TextAreaA1 TextAreaA1 TextAreaA1"
+        "TextAreaA2 TextAreaA2 TextAreaA2"
+        "TextAreaA3 TextAreaA3 TextAreaA3"
+        "TextAreaA4 TextAreaA4 TextAreaA4"
+        "a5 a6 a7"
+        "TextAreaA5 TextAreaA5 TextAreaA5"
+        "TextAreaA6 TextAreaA6 TextAreaA6";
+
+    .TextAreaA1 {
+        grid-area: TextAreaA1;
+    }
+
+    .TextAreaA2 {
+        grid-area: TextAreaA2;
+    }
+
+    .TextAreaA3 {
+        grid-area: TextAreaA3;
+    }
+
+    .TextAreaA4 {
+        grid-area: TextAreaA4;
+    }
+
+    .TextAreaA5 {
+        grid-area: TextAreaA5;
+    }
+
+    .TextAreaA6 {
+        grid-area: TextAreaA6;
+    }
+}
+
+.flexBox {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    .writeoffBox {
+        width: 510px;
+    }
+
+    .ant-input-group-addon,
+    .ant-input-number-group-addon {
+        color: #ccc;
+    }
+}
+
+.releInfo {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 14px 20px;
+    margin-bottom: 14px;
+    background: #F7F8F9;
+
+    div:nth-child(1),
+    div:nth-child(2) {
+        margin-bottom: 14px;
+    }
+
+    div {
+        width: 50%;
+        font-size: 14px;
+        color: #333333;
+    }
+}
