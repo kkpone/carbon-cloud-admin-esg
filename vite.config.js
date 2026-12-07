@@ -44,14 +44,12 @@ export default defineConfig(async env => {
       }
       const fs = require('fs');
       const payload = id.slice('\0virtual-carbon-footprint-stub:'.length);
-      const [encSrc, encImporter] = payload.split('::');
-      const source = decodeURIComponent(encSrc || '');
+      const [, encImporter] = payload.split('::');
       const importer = decodeURIComponent(encImporter || '');
       const names = new Set();
       if (importer && fs.existsSync(importer)) {
         const code = fs.readFileSync(importer, 'utf8');
-        const escaped = source.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        const re = new RegExp('import\\s+(?:type\\s+)?\\{([^}]*)\\}\\s+from\\s+[\'\"]' + escaped + '[\'\"]', 'g');
+        const re = /import\s+(?:type\s+)?\{([^}]*)\}\s+from\s+['"][^'"]*subModules\/CarbonFootprintModel[^'"]*['"]/g;
         let m;
         while ((m = re.exec(code))) {
           m[1].split(',').forEach(part => {
