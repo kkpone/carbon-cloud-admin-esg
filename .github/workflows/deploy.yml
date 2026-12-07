@@ -30,7 +30,7 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
         with:
-          version: 10
+          version: 11
 
       - name: Install dependencies
         run: HUSKY=0 pnpm install --no-frozen-lockfile --config.registry=https://registry.npmjs.org
