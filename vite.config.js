@@ -29,6 +29,50 @@ export default defineConfig(async env => {
       codeInspectorPlugin({ bundler: 'vite', editor: 'code' }),
     );
   }
+  const stubSubmodulePlugin = {
+    name: 'stub-missing-carbon-footprint-submodule',
+    enforce: 'pre',
+    resolveId(source, importer) {
+      if (source.includes('subModules/CarbonFootprintModel')) {
+        return '\0virtual-carbon-footprint-stub:' + encodeURIComponent(source) + '::' + encodeURIComponent(importer || '');
+      }
+      return null;
+    },
+    load(id) {
+      if (!id.startsWith('\0virtual-carbon-footprint-stub:')) {
+        return null;
+      }
+      const fs = require('fs');
+      const payload = id.slice('\0virtual-carbon-footprint-stub:'.length);
+      const [encSrc, encImporter] = payload.split('::');
+      const source = decodeURIComponent(encSrc || '');
+      const importer = decodeURIComponent(encImporter || '');
+      const names = new Set();
+      if (importer && fs.existsSync(importer)) {
+        const code = fs.readFileSync(importer, 'utf8');
+        const escaped = source.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const re = new RegExp('import\\s+(?:type\\s+)?\\{([^}]*)\\}\\s+from\\s+[\'\"]' + escaped + '[\'\"]', 'g');
+        let m;
+        while ((m = re.exec(code))) {
+          m[1].split(',').forEach(part => {
+            const cleaned = part.replace(/\/\/.*$/gm, '').trim();
+            if (!cleaned) return;
+            const orig = cleaned.split(/\s+as\s+/)[0].replace(/^type\s+/, '').trim();
+            if (/^[A-Za-z_$][A-Za-z0-9_$]*$/.test(orig)) names.add(orig);
+          });
+        }
+      }
+      const lines = ['const noop = () => null;', 'export default noop;'];
+      for (const name of names) {
+        if (/^[A-Z0-9_]+$/.test(name)) {
+          lines.push('export const ' + name + ' = {};');
+        } else {
+          lines.push('export const ' + name + ' = noop;');
+        }
+      }
+      return lines.join('\n');
+    },
+  };
   return {
     base: process.env.VITE_BASE_URL || '/',
     mode,
@@ -95,7 +139,7 @@ export default defineConfig(async env => {
       },
     },
     envPrefix: 'REACT_APP',
-    plugins: [tsConfigPaths(), react(), ...devPlugins],
+    plugins: [stubSubmodulePlugin, tsConfigPaths(), react(), ...devPlugins],
     define: {
       'process.env.NODE_ENV': `'${process.env.NODE_ENV}'`,
     },
