@@ -309,6 +309,7 @@ const ESGIndicatorLib: FC = () => {
         rowKey='id'
         pagination={false}
         loading={loading}
+        tableLayout='fixed'
         search={{
           labelWidth: 'auto',
           defaultCollapsed: false,
@@ -477,7 +478,6 @@ const ESGIndicatorLib: FC = () => {
             ),
           },
         ]}
-        virtual
         scroll={{ x: 1930, y: tableScrollY }}
         tableRender={(_, dom, { table }) => {
           return (
