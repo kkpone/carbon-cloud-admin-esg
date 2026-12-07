@@ -22,9 +22,9 @@ import {
 } from './type';
 
 export const STANDARD_EXCEL_HEADERS = [
-  '一级分类*',
-  '二级分类',
-  '三级分类',
+  '一级议题*',
+  '二级议题',
+  '三级议题',
   '指标编码*',
   '指标名称*',
   '指标名称-英文',
@@ -263,19 +263,19 @@ export const downloadStandardImportTemplate = async () => {
   guideSheet.addRow(['字段名称', '是否必填', '填报规范与枚举说明']);
   const guideRows = [
     [
-      '一级分类*',
+      '一级议题*',
       '必填',
-      '框架最顶层目录名称，例如：D部分：气候相关披露、IFRS S2、GRI 300：环境议题',
+      '框架最顶层议题/主题名称，例如：D部分：气候相关披露、IFRS S2、GRI 300：环境议题',
     ],
     [
-      '二级分类',
+      '二级议题',
       '选填',
-      '二级主题/层面目录，例如：（I）管治、层面A1：排放物、核心内容-治理',
+      '二级议题/层面名称，例如：（I）管治、层面A1：排放物、核心内容-治理',
     ],
     [
-      '三级分类',
+      '三级议题',
       '选填',
-      '三级细分议题目录（如需三层结构时填写），系统自动按层级聚合目录树',
+      '三级细分议题名称（如需更深层级可用 / 分隔），系统自动按层级聚合议题树',
     ],
     [
       '指标编码*',
@@ -537,6 +537,7 @@ export const parseAndValidateFrameworkExcel = async (params: {
   for (let i = 0; i < Math.min(matrix.length, 8); i += 1) {
     const joined = matrix[i].join('|');
     if (
+      joined.includes('一级议题') ||
       joined.includes('一级分类') ||
       joined.includes('指标编码') ||
       joined.includes('条款/指标编号') ||
@@ -554,6 +555,7 @@ export const parseAndValidateFrameworkExcel = async (params: {
   const dataMatrix = matrix.slice(headerRowIdx + 1);
 
   const idxLevel1 = findHeaderIndexByKeywords(headers, [
+    '一级议题',
     '一级分类',
     '守则部分',
     '准则编号',
@@ -564,6 +566,7 @@ export const parseAndValidateFrameworkExcel = async (params: {
     '阶段分类',
   ]);
   const idxLevel2 = findHeaderIndexByKeywords(headers, [
+    '二级议题',
     '二级分类',
     '议题/层面',
     '核心模块',
@@ -574,6 +577,7 @@ export const parseAndValidateFrameworkExcel = async (params: {
     '目标年份',
   ]);
   const idxLevel3 = findHeaderIndexByKeywords(headers, [
+    '三级议题',
     '三级分类',
     '议题/主题',
     '关键议题',
@@ -670,7 +674,7 @@ export const parseAndValidateFrameworkExcel = async (params: {
     const warnings: string[] = [];
 
     if (!level1) {
-      errors.push('一级分类不能为空');
+      errors.push('一级议题不能为空');
     }
     if (!number) {
       errors.push('指标编码不能为空');

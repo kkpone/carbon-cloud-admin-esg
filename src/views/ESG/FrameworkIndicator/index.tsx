@@ -685,7 +685,7 @@ const FrameworkIndicator: FC = () => {
                 setDrawerOpen(true);
               }}
             >
-              新增目录
+              新增议题
             </Button>
             <Button
               type='primary'
@@ -722,7 +722,7 @@ const FrameworkIndicator: FC = () => {
           columns={[
             {
               dataIndex: 'number',
-              title: '指标编码',
+              title: '指标/议题编码',
               width: 190,
               fixed: 'left',
               render: (_, record) =>
@@ -737,7 +737,7 @@ const FrameworkIndicator: FC = () => {
             },
             {
               dataIndex: 'name',
-              title: '指标/目录名称',
+              title: '指标/议题名称',
               width: 280,
               ellipsis: true,
               render: (_, record) => (

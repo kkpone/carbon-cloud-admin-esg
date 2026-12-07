@@ -370,7 +370,7 @@ const IndicatorDetails: FC<{ parentIds?: number[]; id?: number }> = ({
                     },
                     parentIds: {
                       type: 'string',
-                      title: '所属议题/上级指标',
+                      title: '所属议题',
                       required: true,
                       'x-disabled': !isNil(id),
                       'x-decorator': 'FormItem',
@@ -419,7 +419,7 @@ const IndicatorDetails: FC<{ parentIds?: number[]; id?: number }> = ({
                     },
                     esgDimension: {
                       type: 'string',
-                      title: 'ESG 维度',
+                      title: 'ESG维度',
                       required: true,
                       'x-decorator': 'FormItem',
                       'x-decorator-props': {
@@ -427,7 +427,7 @@ const IndicatorDetails: FC<{ parentIds?: number[]; id?: number }> = ({
                       },
                       'x-component': 'Select',
                       'x-component-props': {
-                        placeholder: '请选择 ESG 维度',
+                        placeholder: '请选择ESG维度',
                         options: ESG_DIMENSION_OPTIONS,
                       },
                     },

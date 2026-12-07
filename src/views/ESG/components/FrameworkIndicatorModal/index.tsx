@@ -144,11 +144,11 @@ const FrameworkIndicatorModal: FC<FrameworkIndicatorModalProps> = ({
   }
 
   const isIndicator = activeNodeType !== FRAMEWORK_NODE_TYPE.CATEGORY;
-  let drawerTitle = `新增${isIndicator ? '指标' : '目录'}`;
+  let drawerTitle = `新增${isIndicator ? '指标' : '议题'}`;
   if (isEdit) {
-    drawerTitle = `编辑${isIndicator ? '指标' : '目录'}`;
+    drawerTitle = `编辑${isIndicator ? '指标' : '议题'}`;
   } else if (allowNodeTypeSwitch) {
-    drawerTitle = `新增下级${isIndicator ? '指标' : '目录'}`;
+    drawerTitle = `新增下级${isIndicator ? '指标' : '议题'}`;
   }
 
   const categoryOptions = useMemo(
@@ -277,7 +277,7 @@ const FrameworkIndicatorModal: FC<FrameworkIndicatorModalProps> = ({
               }}
               options={[
                 {
-                  label: '新增目录',
+                  label: '新增议题',
                   value: FRAMEWORK_NODE_TYPE.CATEGORY,
                 },
                 {
@@ -293,34 +293,34 @@ const FrameworkIndicatorModal: FC<FrameworkIndicatorModalProps> = ({
           <Col span={12}>
             <Form.Item
               name='number'
-              label={isIndicator ? '指标编码' : '目录编码'}
+              label={isIndicator ? '指标编码' : '议题编码'}
               rules={[
                 {
                   required: true,
-                  message: isIndicator ? '请输入指标编码' : '请输入目录编码',
+                  message: isIndicator ? '请输入指标编码' : '请输入议题编码',
                 },
               ]}
             >
               <Input
                 maxLength={80}
-                placeholder={isIndicator ? '请输入指标编码' : '请输入目录编码'}
+                placeholder={isIndicator ? '请输入指标编码' : '请输入议题编码'}
               />
             </Form.Item>
           </Col>
           <Col span={12}>
             <Form.Item
               name='name'
-              label={isIndicator ? '指标名称' : '目录名称'}
+              label={isIndicator ? '指标名称' : '议题名称'}
               rules={[
                 {
                   required: true,
-                  message: isIndicator ? '请输入指标名称' : '请输入目录名称',
+                  message: isIndicator ? '请输入指标名称' : '请输入议题名称',
                 },
               ]}
             >
               <Input
                 maxLength={200}
-                placeholder={isIndicator ? '请输入指标名称' : '请输入目录名称'}
+                placeholder={isIndicator ? '请输入指标名称' : '请输入议题名称'}
               />
             </Form.Item>
           </Col>
@@ -330,10 +330,10 @@ const FrameworkIndicatorModal: FC<FrameworkIndicatorModalProps> = ({
           <Col span={12}>
             <Form.Item
               name='parentIds'
-              label='所属上级目录'
+              label={isIndicator ? '所属议题' : '上级议题'}
               rules={
                 isIndicator && categoryOptions.length > 0
-                  ? [{ required: true, message: '请选择所属上级目录' }]
+                  ? [{ required: true, message: '请选择所属议题' }]
                   : undefined
               }
             >
@@ -343,7 +343,7 @@ const FrameworkIndicatorModal: FC<FrameworkIndicatorModalProps> = ({
                 changeOnSelect
                 expandTrigger='hover'
                 disabled={isEdit}
-                placeholder='请选择所属上级目录'
+                placeholder={isIndicator ? '请选择所属议题' : '请选择上级议题'}
                 options={categoryOptions}
               />
             </Form.Item>
@@ -351,7 +351,7 @@ const FrameworkIndicatorModal: FC<FrameworkIndicatorModalProps> = ({
           <Col span={12}>
             <Form.Item
               name='nameEn'
-              label={isIndicator ? '指标名称-英文' : '目录名称-英文'}
+              label={isIndicator ? '指标名称-英文' : '议题名称-英文'}
             >
               <Input maxLength={240} placeholder='请输入英文名称' />
             </Form.Item>
@@ -384,12 +384,12 @@ const FrameworkIndicatorModal: FC<FrameworkIndicatorModalProps> = ({
               <Col span={12}>
                 <Form.Item
                   name='esgDimension'
-                  label='ESG 维度'
-                  rules={[{ required: true, message: '请选择 ESG 维度' }]}
+                  label='ESG维度'
+                  rules={[{ required: true, message: '请选择ESG维度' }]}
                 >
                   <Select
                     options={ESG_DIMENSION_OPTIONS}
-                    placeholder='请选择 ESG 维度'
+                    placeholder='请选择ESG维度'
                   />
                 </Form.Item>
               </Col>

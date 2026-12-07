@@ -237,7 +237,7 @@ const FrameworkIndicatorImportModal: FC<FrameworkIndicatorImportModalProps> = ({
           <>
             <div className={styles.statGrid}>
               <Statistic title='解析总行数' value={validation.totalRows} />
-              <Statistic title='自动生成目录' value={validation.categoryCount} />
+              <Statistic title='自动生成议题' value={validation.categoryCount} />
               <Statistic
                 title='预计新增指标'
                 value={validation.createCount}
@@ -321,7 +321,7 @@ const FrameworkIndicatorImportModal: FC<FrameworkIndicatorImportModalProps> = ({
                 },
                 {
                   dataIndex: ['raw', 'level1'],
-                  title: '目录路径',
+                  title: '议题路径',
                   width: 210,
                   ellipsis: true,
                   render: (_, record) =>

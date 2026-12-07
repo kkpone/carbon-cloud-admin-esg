@@ -132,7 +132,7 @@ const TopicModal: FC<TopicModalProps> = ({
                   },
                   moduleType: {
                     type: 'string',
-                    title: '所属模块',
+                    title: 'ESG维度',
                     required: true,
                     'x-decorator': 'FormItem',
                     'x-component': 'Select',

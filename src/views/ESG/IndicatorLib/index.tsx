@@ -253,7 +253,7 @@ const ESGIndicatorLib: FC = () => {
           },
           {
             dataIndex: 'topicIdStr',
-            title: '议题',
+            title: '所属议题',
             hideInSearch: true,
             ellipsis: true,
           },
