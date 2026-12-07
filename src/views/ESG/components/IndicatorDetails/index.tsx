@@ -31,6 +31,7 @@ import {
   getSimpleIndicatorList,
 } from './service';
 import { Indicator } from '../../IndicatorLib/type';
+import { getFrameworkIndustryOptions } from '../../FrameworkLib/service';
 import {
   DISCLOSURE_LEVEL_OPTIONS,
   ESG_DIMENSION,
@@ -38,6 +39,9 @@ import {
   FRAMEWORK_INDICATOR_CATEGORY_OPTIONS,
   FRAMEWORK_INDICATOR_NATURE,
   FRAMEWORK_INDICATOR_NATURE_OPTIONS,
+  FRAMEWORK_INDUSTRY_ALL_VALUE,
+  FRAMEWORK_INDUSTRY_FALLBACK_OPTIONS,
+  FrameworkIndustryOption,
   INDICATOR_FILL_WAY,
   INDICATOR_FILL_WAY_LABEL,
   INDICATOR_NATURE_TYPE,
@@ -172,6 +176,9 @@ const IndicatorDetails: FC<{ parentIds?: number[]; id?: number }> = ({
   );
 
   const [submitLoading, setSubmitLoading] = useState(false);
+  const [industryOptions, setIndustryOptions] = useState<
+    FrameworkIndustryOption[]
+  >(FRAMEWORK_INDUSTRY_FALLBACK_OPTIONS);
 
   const history = useHistory();
 
@@ -231,6 +238,7 @@ const IndicatorDetails: FC<{ parentIds?: number[]; id?: number }> = ({
   };
 
   useEffect(() => {
+    getFrameworkIndustryOptions().then(setIndustryOptions);
     getSimpleIndicatorList().then(({ data }) => {
       const transformIndicator: (
         indicators?: Indicator[],
@@ -272,6 +280,7 @@ const IndicatorDetails: FC<{ parentIds?: number[]; id?: number }> = ({
           : ESG_DIMENSION.E,
         nature: FRAMEWORK_INDICATOR_NATURE.QUANTITATIVE,
         indicatorCategory: '数据绩效',
+        industry: FRAMEWORK_INDUSTRY_ALL_VALUE,
         indicatorType: INDICATOR_NATURE_TYPE.NUMERIC,
         unitType: INDICATOR_UNIT_TYPE.SINGLE,
         fillWay: INDICATOR_FILL_WAY.MANUAL,
@@ -302,6 +311,7 @@ const IndicatorDetails: FC<{ parentIds?: number[]; id?: number }> = ({
         }
         form.setValues({
           ...indicatorInfo,
+          industry: indicatorInfo.industry || FRAMEWORK_INDUSTRY_ALL_VALUE,
           esgDimension:
             indicatorInfo.esgDimension ||
             moduleIdToEsgDimension(indicatorInfo.parentIds?.[0]),
@@ -489,6 +499,22 @@ const IndicatorDetails: FC<{ parentIds?: number[]; id?: number }> = ({
                           value: 'id',
                           label: 'name',
                         },
+                      },
+                    },
+                    industry: {
+                      type: 'string',
+                      title: '适用行业',
+                      required: true,
+                      'x-decorator': 'FormItem',
+                      'x-decorator-props': {
+                        gridSpan: 1,
+                      },
+                      'x-component': 'Select',
+                      'x-component-props': {
+                        placeholder: '请选择适用行业',
+                        showSearch: true,
+                        optionFilterProp: 'label',
+                        options: industryOptions,
                       },
                     },
                     orderNum: {

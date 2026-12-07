@@ -22,6 +22,7 @@ import {
   toggleIndicatorStatus,
 } from './service';
 import { Indicator, Topic, TopicGroup } from './type';
+import { getFrameworkIndustryOptions } from '../FrameworkLib/service';
 import { getAllFrameworkIndicatorTree } from '../components/IndicatorDetails/service';
 import SyncCompanyModal from '../components/SyncOrgModal';
 import TopicModal from '../components/TopicModal';
@@ -29,10 +30,13 @@ import {
   ESG_DIMENSION_COLOR,
   ESG_DIMENSION_LABEL,
   FRAMEWORK_INDICATOR_NATURE_LABEL,
+  FRAMEWORK_INDUSTRY_FALLBACK_OPTIONS,
+  FrameworkIndustryOption,
   INDICATOR_NATURE_TYPE,
   INDICATOR_NATURE_TYPE_LABEL,
   INDICATOR_STATUS,
   INDICATOR_STATUS_LABEL,
+  resolveFrameworkIndustryLabel,
 } from '../constant';
 
 const totalId = '0';
@@ -71,6 +75,9 @@ const ESGIndicatorLib: FC = () => {
   }>({ open: false });
 
   const [standardList, setStandardList] = useState<Record<string, any>[]>([]);
+  const [industryOptions, setIndustryOptions] = useState<
+    FrameworkIndustryOption[]
+  >(FRAMEWORK_INDUSTRY_FALLBACK_OPTIONS);
 
   const history = useHistory();
 
@@ -272,6 +279,7 @@ const ESGIndicatorLib: FC = () => {
 
   useEffect(() => {
     queryTopic({ setFirstTopic: true });
+    getFrameworkIndustryOptions().then(setIndustryOptions);
     getAllFrameworkIndicatorTree().then(({ data }) => {
       setStandardList(
         (data.data || []).map(({ frameId, frameName }) => {
@@ -379,6 +387,25 @@ const ESGIndicatorLib: FC = () => {
             },
           },
           {
+            dataIndex: 'industry',
+            title: '适用行业',
+            width: 170,
+            valueType: 'select',
+            fieldProps: {
+              options: industryOptions,
+              placeholder: '全部',
+              showSearch: true,
+              optionFilterProp: 'label',
+            },
+            render: (_, record) =>
+              resolveFrameworkIndustryLabel(
+                Array.isArray(record.industry)
+                  ? record.industry[0]
+                  : record.industry,
+                industryOptions,
+              ),
+          },
+          {
             dataIndex: 'indicatorType',
             title: '采集形态',
             width: 110,
@@ -478,7 +505,7 @@ const ESGIndicatorLib: FC = () => {
             ),
           },
         ]}
-        scroll={{ x: 1930, y: tableScrollY }}
+        scroll={{ x: 2100, y: tableScrollY }}
         tableRender={(_, dom, { table }) => {
           return (
             <div className={styles.tableContent}>

@@ -39,6 +39,8 @@ export type Indicator = {
   indicatorCategory?: string;
   /** 披露要求 */
   disclosureLevel?: string;
+  /** 适用行业：平台行业字典 organizationIndustry，默认 ALL（全行业通用），支持多选或单选 */
+  industry?: string | string[];
   /** 扩展属性 */
   extraAttrs?: Record<string, string>;
   fillWay?: number;

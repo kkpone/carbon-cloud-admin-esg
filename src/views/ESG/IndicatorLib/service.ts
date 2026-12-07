@@ -103,6 +103,7 @@ export const getIndicatorList = async (params: {
   topicId?: number | string;
   moduleType?: number | string;
   standard?: string;
+  industry?: string;
   name?: string;
   indicatorType?: string;
   status?: number;

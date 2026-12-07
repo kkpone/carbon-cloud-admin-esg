@@ -2,6 +2,7 @@ import { cloneDeep } from 'lodash-es';
 
 import {
   ESG_DIMENSION,
+  FRAMEWORK_INDUSTRY_ALL_VALUE,
   FRAMEWORK_INDICATOR_NATURE,
   INDICATOR_FILL_WAY,
   INDICATOR_NATURE_TYPE,
@@ -67,6 +68,7 @@ const makeIndicator = (
     nature?: 'QUANTITATIVE' | 'QUALITATIVE';
     indicatorCategory?: string;
     disclosureLevel?: string;
+    industry?: string;
     yearSummary?: number;
     subCompanySummary?: number;
   },
@@ -89,6 +91,7 @@ const makeIndicator = (
     extra?.indicatorCategory ||
     (indicatorType === INDICATOR_NATURE_TYPE.NUMERIC ? '数据绩效' : '管理方法'),
   disclosureLevel: extra?.disclosureLevel || '强制披露',
+  industry: extra?.industry || FRAMEWORK_INDUSTRY_ALL_VALUE,
   extraAttrs: {},
   fillWay: INDICATOR_FILL_WAY.MANUAL,
   yearSummary:
@@ -276,6 +279,7 @@ const createInitialState = (): IndicatorStoreState => {
       INDICATOR_NATURE_TYPE.NUMERIC,
       'SASB_CG_AA / MSCI_ESG',
       3,
+      { industry: '4' },
     ),
     makeIndicator(
       5008,
@@ -328,7 +332,12 @@ const loadState = (): IndicatorStoreState => {
       if (Array.isArray(parsed.topics) && Array.isArray(parsed.indicators)) {
         let migrated = false;
         parsed.indicators = parsed.indicators.map(ind => {
-          if (!ind.nature || !ind.indicatorCategory || !ind.esgDimension) {
+          if (
+            !ind.nature ||
+            !ind.indicatorCategory ||
+            !ind.esgDimension ||
+            !ind.industry
+          ) {
             migrated = true;
             const isNum = ind.indicatorType === INDICATOR_NATURE_TYPE.NUMERIC;
             return {
@@ -343,6 +352,7 @@ const loadState = (): IndicatorStoreState => {
               indicatorCategory:
                 ind.indicatorCategory || (isNum ? '数据绩效' : '管理方法'),
               disclosureLevel: ind.disclosureLevel || '强制披露',
+              industry: ind.industry || FRAMEWORK_INDUSTRY_ALL_VALUE,
               extraAttrs: ind.extraAttrs || {},
               allowOverrideAtTask: ind.allowOverrideAtTask ?? true,
             };
@@ -562,6 +572,7 @@ export const mockIndicatorStore = {
     topicId?: number | string;
     moduleType?: number | string;
     standard?: string;
+    industry?: string;
     name?: string;
     indicatorType?: string | number;
     status?: number;
@@ -588,6 +599,15 @@ export const mockIndicatorStore = {
           i.name.toLowerCase().includes(kw) ||
           i.code.toLowerCase().includes(kw),
       );
+    }
+    if (params.industry) {
+      list = list.filter(i => {
+        const val = i.industry || FRAMEWORK_INDUSTRY_ALL_VALUE;
+        if (Array.isArray(val)) {
+          return val.includes(params.industry as string);
+        }
+        return String(val) === String(params.industry);
+      });
     }
     if (params.indicatorType !== undefined && params.indicatorType !== '') {
       list = list.filter(
@@ -708,6 +728,7 @@ export const mockIndicatorStore = {
       if (target) {
         Object.assign(target, {
           ...payload,
+          industry: payload.industry || FRAMEWORK_INDUSTRY_ALL_VALUE,
           moduleType,
           topicId,
           topicIdStr: topic?.name || target.topicIdStr,
@@ -736,6 +757,7 @@ export const mockIndicatorStore = {
       nature: payload.nature || FRAMEWORK_INDICATOR_NATURE.QUANTITATIVE,
       indicatorCategory: payload.indicatorCategory || '数据绩效',
       disclosureLevel: payload.disclosureLevel || '',
+      industry: payload.industry || FRAMEWORK_INDUSTRY_ALL_VALUE,
       extraAttrs: payload.extraAttrs || {},
       fillWay: payload.fillWay ?? INDICATOR_FILL_WAY.MANUAL,
       yearSummary: payload.yearSummary ?? INDICATOR_YEAR_SUMMARY_TYPE.SUMMARY,
