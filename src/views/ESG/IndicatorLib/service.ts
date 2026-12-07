@@ -139,6 +139,21 @@ export const deleteIndicator = async (params: { id: number }) => {
   }
 };
 
+export const batchDeleteIndicators = async (ids: number[]) => {
+  const blockedNames: string[] = [];
+  let deletedCount = 0;
+  for (let i = 0; i < ids.length; i += 1) {
+    // eslint-disable-next-line no-await-in-loop
+    const { data } = await deleteIndicator({ id: ids[i] });
+    if (data.code === 200) {
+      deletedCount += 1;
+    } else if (data.code === 202 && Array.isArray(data.data)) {
+      blockedNames.push(...data.data);
+    }
+  }
+  return { deletedCount, blockedNames: Array.from(new Set(blockedNames)) };
+};
+
 export const toggleIndicatorStatus = async (data: {
   id: number;
   status: number;

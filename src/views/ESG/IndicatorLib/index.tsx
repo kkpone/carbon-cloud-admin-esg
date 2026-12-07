@@ -13,18 +13,17 @@ import { Toast } from '@/utils/verifty';
 import styles from './index.module.less';
 import {
   addTopic,
+  batchDeleteIndicators,
   deleteIndicator,
   deleteTopic,
   editTopic,
   getIndicatorList,
   getTopicList,
-  syncCompanyIndicator,
   toggleIndicatorStatus,
 } from './service';
 import { Indicator, Topic, TopicGroup } from './type';
 import { getFrameworkIndustryOptions } from '../FrameworkLib/service';
 import { getAllFrameworkIndicatorTree } from '../components/IndicatorDetails/service';
-import SyncCompanyModal from '../components/SyncOrgModal';
 import TopicModal from '../components/TopicModal';
 import {
   ESG_DIMENSION_COLOR,
@@ -32,8 +31,6 @@ import {
   FRAMEWORK_INDICATOR_NATURE_LABEL,
   FRAMEWORK_INDUSTRY_FALLBACK_OPTIONS,
   FrameworkIndustryOption,
-  INDICATOR_NATURE_TYPE,
-  INDICATOR_NATURE_TYPE_LABEL,
   INDICATOR_STATUS,
   INDICATOR_STATUS_LABEL,
   resolveFrameworkIndustryLabel,
@@ -50,8 +47,7 @@ const ESGIndicatorLib: FC = () => {
   const [indicatorList, setIndicatorList] = useState<Indicator[]>([]);
 
   const [expandedRowKeys, setExpandedRowKeys] = useState<number[]>([]);
-
-  const [syncModalOpen, setSyncModalOpen] = useState(false);
+  const [selectedRowKeys, setSelectedRowKeys] = useState<number[]>([]);
 
   const [loading, setLoading] = useState(false);
   const [tableScrollY, setTableScrollY] = useState<number>(480);
@@ -226,6 +222,7 @@ const ESGIndicatorLib: FC = () => {
         const { data } = await deleteIndicator({ id: indicator.id });
         if (data.code === 200) {
           Toast('success', '删除成功');
+          setSelectedRowKeys(prev => prev.filter(key => key !== indicator.id));
           tableRef.current?.reload();
         }
 
@@ -240,6 +237,38 @@ const ESGIndicatorLib: FC = () => {
             )),
           });
         }
+      },
+    });
+  };
+
+  const onBatchDelete = () => {
+    if (selectedRowKeys.length === 0) {
+      return;
+    }
+    Modal.confirm({
+      title: '批量删除',
+      content: `确认删除已选中的 ${selectedRowKeys.length} 条指标？删除后不可恢复。`,
+      okButtonProps: { danger: true },
+      onOk: async () => {
+        const { deletedCount, blockedNames } = await batchDeleteIndicators(
+          selectedRowKeys,
+        );
+        if (deletedCount > 0) {
+          Toast('success', `成功删除 ${deletedCount} 条指标`);
+        }
+        if (blockedNames.length > 0) {
+          Modal.error({
+            title: '部分指标被以下指标在公式中引用，请编辑公式后再删除',
+            content: blockedNames.map((indicatorName, index) => (
+              <div key={indicatorName}>
+                <span style={{ marginRight: 8 }}>{index + 1}.</span>
+                <span>{indicatorName}</span>
+              </div>
+            )),
+          });
+        }
+        setSelectedRowKeys([]);
+        tableRef.current?.reload();
       },
     });
   };
@@ -297,15 +326,6 @@ const ESGIndicatorLib: FC = () => {
         onCancel={onTopicModalClose}
         onConfirm={onTopicAddEdit}
       />
-      <SyncCompanyModal
-        open={syncModalOpen}
-        onCancel={() => setSyncModalOpen(false)}
-        onConfirm={async ids => {
-          await syncCompanyIndicator(ids);
-          Toast('success', '操作成功');
-          setSyncModalOpen(false);
-        }}
-      />
       <ProTable<
         Indicator,
         { menuId: { ids: (number | string)[]; isGroup: boolean } }
@@ -318,13 +338,31 @@ const ESGIndicatorLib: FC = () => {
         pagination={false}
         loading={loading}
         tableLayout='fixed'
+        tableAlertRender={false}
+        rowSelection={{
+          selectedRowKeys,
+          onChange: keys => setSelectedRowKeys(keys as number[]),
+        }}
         search={{
           labelWidth: 'auto',
           defaultCollapsed: false,
           optionRender(searchConfig, props, dom) {
             return [
               ...dom,
+              ...(selectedRowKeys.length > 0
+                ? [
+                    <Button
+                      key='batchDelete'
+                      danger
+                      icon={<DeleteOutlined />}
+                      onClick={onBatchDelete}
+                    >
+                      批量删除（{selectedRowKeys.length}）
+                    </Button>,
+                  ]
+                : []),
               <Button
+                key='add'
                 type='primary'
                 onClick={() => {
                   history.push({
@@ -334,9 +372,6 @@ const ESGIndicatorLib: FC = () => {
                 }}
               >
                 新增
-              </Button>,
-              <Button type='primary' onClick={() => setSyncModalOpen(true)}>
-                同步
               </Button>,
             ];
           },
@@ -404,20 +439,6 @@ const ESGIndicatorLib: FC = () => {
                   : record.industry,
                 industryOptions,
               ),
-          },
-          {
-            dataIndex: 'indicatorType',
-            title: '采集形态',
-            width: 110,
-            valueType: 'select',
-            fieldProps: {
-              options: Object.values(INDICATOR_NATURE_TYPE).map(value => ({
-                value,
-                label: INDICATOR_NATURE_TYPE_LABEL[value],
-              })),
-            },
-            render: (_, record) =>
-              INDICATOR_NATURE_TYPE_LABEL[record.indicatorType],
           },
           {
             dataIndex: 'nature',
@@ -505,7 +526,7 @@ const ESGIndicatorLib: FC = () => {
             ),
           },
         ]}
-        scroll={{ x: 2100, y: tableScrollY }}
+        scroll={{ x: 2040, y: tableScrollY }}
         tableRender={(_, dom, { table }) => {
           return (
             <div className={styles.tableContent}>
@@ -608,6 +629,7 @@ const ESGIndicatorLib: FC = () => {
               })),
             );
             setExpandedRowKeys([]);
+            setSelectedRowKeys([]);
           } finally {
             setLoading(false);
           }
