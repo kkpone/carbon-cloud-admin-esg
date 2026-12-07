@@ -523,7 +523,7 @@ const IndicatorDetails: FC<{ parentIds?: number[]; id?: number }> = ({
                       required: true,
                       'x-decorator': 'FormItem',
                       'x-decorator-props': {
-                        gridSpan: 1,
+                        gridSpan: 2,
                       },
                       'x-component': 'NumberPicker',
                       'x-component-props': {
