@@ -58,7 +58,7 @@
 }
 
 .subjectMenu {
-  width: 210px;
+  width: 240px;
   flex-shrink: 0;
   overflow-y: auto;
 }
@@ -67,11 +67,19 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 6px;
   &:hover {
     .subjectBtn {
       display: inline;
     }
   }
+}
+
+.subjectActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
 .subjectBtn {
@@ -81,7 +89,8 @@
 }
 
 .topicName {
-  max-width: 150px;
+  flex: 1;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

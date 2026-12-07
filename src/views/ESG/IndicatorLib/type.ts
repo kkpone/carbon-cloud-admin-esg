@@ -2,17 +2,17 @@ import { EsgDimension } from '../FrameworkLib/type';
 
 export type Topic = {
   id: number;
+  // 上级议题 id，0 或未传表示挂在 ESG 维度一级分组下
+  parentId?: number;
   // 议题名称
   name: string;
+  showName?: string;
   // 所属模块
   moduleType: number;
-  orderNum: number;
-  // 内部重要性
-  inSignificance: number;
-  // 外部重要性
-  outSignificance: number;
+  orderNum?: number;
   updateTime: string;
   updateBy: string;
+  children?: Topic[];
 };
 
 export type TopicGroup = {

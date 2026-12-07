@@ -796,7 +796,7 @@ const FrameworkIndicator: FC = () => {
                       onClick={() => {
                         setEditingNode(undefined);
                         setDefaultParentId(record.id);
-                        setDefaultNodeType(FRAMEWORK_NODE_TYPE.INDICATOR);
+                        setDefaultNodeType(FRAMEWORK_NODE_TYPE.CATEGORY);
                         setAllowNodeTypeSwitch(true);
                         setDrawerOpen(true);
                       }}

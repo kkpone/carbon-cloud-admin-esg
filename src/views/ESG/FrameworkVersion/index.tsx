@@ -4,7 +4,7 @@ import {
   PlusOutlined,
   UploadOutlined,
 } from '@ant-design/icons';
-import { Button, Card, Modal, Space, Table, Tag, Tooltip } from 'antd';
+import { Button, Card, Modal, Space, Switch, Table, Tag, Tooltip } from 'antd';
 import { FC, useCallback, useEffect, useRef, useState } from 'react';
 import { useHistory, useParams } from 'react-router-dom';
 
@@ -35,8 +35,6 @@ import {
   FRAMEWORK_INDUSTRY_FALLBACK_OPTIONS,
   FrameworkIndustryOption,
   FRAMEWORK_VERSION_STATUS,
-  FRAMEWORK_VERSION_STATUS_COLOR,
-  FRAMEWORK_VERSION_STATUS_LABEL,
   resolveFrameworkIndustryLabel,
 } from '../constant';
 
@@ -323,11 +321,30 @@ const FrameworkVersionPage: FC = () => {
             {
               dataIndex: 'status',
               title: '状态',
-              width: 90,
+              width: 110,
               render: (_, record) => (
-                <Tag color={FRAMEWORK_VERSION_STATUS_COLOR[record.status]}>
-                  {FRAMEWORK_VERSION_STATUS_LABEL[record.status]}
-                </Tag>
+                <Switch
+                  checked={record.status === FRAMEWORK_VERSION_STATUS.ENABLED}
+                  checkedChildren='已开启'
+                  unCheckedChildren='未开启'
+                  onChange={checked => {
+                    const nextStatus = checked
+                      ? FRAMEWORK_VERSION_STATUS.ENABLED
+                      : FRAMEWORK_VERSION_STATUS.DISABLED;
+                    Modal.confirm({
+                      title: checked ? '开启版本' : '关闭版本',
+                      content: `确认${checked ? '开启' : '关闭'}「${record.versionCode}」？`,
+                      onOk: async () => {
+                        await updateFrameworkVersionStatus({
+                          id: record.id,
+                          status: nextStatus,
+                        });
+                        Toast('success', checked ? '开启成功' : '关闭成功');
+                        fetchData();
+                      },
+                    });
+                  }}
+                />
               ),
             },
             {
@@ -344,7 +361,7 @@ const FrameworkVersionPage: FC = () => {
             {
               dataIndex: 'operate',
               title: '操作',
-              width: 320,
+              width: 280,
               fixed: 'right',
               render: (_, record) => (
                 <div className={styles.operateColumn}>
@@ -377,27 +394,6 @@ const FrameworkVersionPage: FC = () => {
                   >
                     编辑
                   </Button>
-                  {record.status === FRAMEWORK_VERSION_STATUS.DISABLED && (
-                    <Button
-                      type='link'
-                      onClick={() => {
-                        Modal.confirm({
-                          title: '开启版本',
-                          content: `确认开启「${record.versionCode}」？`,
-                          onOk: async () => {
-                            await updateFrameworkVersionStatus({
-                              id: record.id,
-                              status: FRAMEWORK_VERSION_STATUS.ENABLED,
-                            });
-                            Toast('success', '开启成功');
-                            fetchData();
-                          },
-                        });
-                      }}
-                    >
-                      开启
-                    </Button>
-                  )}
                   {record.status === FRAMEWORK_VERSION_STATUS.ENABLED &&
                     !record.isDefault && (
                       <Button
@@ -411,27 +407,6 @@ const FrameworkVersionPage: FC = () => {
                         设为默认
                       </Button>
                     )}
-                  {record.status === FRAMEWORK_VERSION_STATUS.ENABLED && (
-                    <Button
-                      type='link'
-                      onClick={() => {
-                        Modal.confirm({
-                          title: '关闭版本',
-                          content: `确认关闭「${record.versionCode}」？`,
-                          onOk: async () => {
-                            await updateFrameworkVersionStatus({
-                              id: record.id,
-                              status: FRAMEWORK_VERSION_STATUS.DISABLED,
-                            });
-                            Toast('success', '关闭成功');
-                            fetchData();
-                          },
-                        });
-                      }}
-                    >
-                      关闭
-                    </Button>
-                  )}
                   {record.status === FRAMEWORK_VERSION_STATUS.DISABLED && (
                     <Button
                       type='link'

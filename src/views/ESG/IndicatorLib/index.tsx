@@ -2,6 +2,7 @@
 import { DeleteOutlined, EditOutlined, PlusOutlined } from '@ant-design/icons';
 import { ProTable, ActionType } from '@ant-design/pro-components';
 import { Button, Menu, Modal, Tag, Tooltip } from 'antd';
+import type { MenuProps } from 'antd';
 import { isNil, omit } from 'lodash-es';
 import { FC, useEffect, useRef, useState } from 'react';
 import { useHistory } from 'react-router-dom';
@@ -66,6 +67,7 @@ const ESGIndicatorLib: FC = () => {
     open: boolean;
     id?: number;
     moduleType?: number;
+    parentId?: number;
   }>({ open: false });
 
   const [standardList, setStandardList] = useState<Record<string, any>[]>([]);
@@ -73,7 +75,12 @@ const ESGIndicatorLib: FC = () => {
   const history = useHistory();
 
   const onTopicModalClose = () => {
-    setTopicModalProps({ open: false, id: undefined, moduleType: undefined });
+    setTopicModalProps({
+      open: false,
+      id: undefined,
+      moduleType: undefined,
+      parentId: undefined,
+    });
   };
 
   const queryTopic = async (opt?: { setFirstTopic?: boolean }) => {
@@ -89,6 +96,13 @@ const ESGIndicatorLib: FC = () => {
   const onTopicAddEdit = async (topic: Topic) => {
     if (isNil(topic.id)) {
       await addTopic(topic);
+      if (topic.parentId) {
+        setOpenGroupKeys(prev =>
+          prev.includes(`${topic.parentId}`)
+            ? prev
+            : [...prev, `${topic.parentId}`],
+        );
+      }
     } else {
       await editTopic(topic);
     }
@@ -109,8 +123,91 @@ const ESGIndicatorLib: FC = () => {
       onOk: async () => {
         await deleteTopic({ id: topic.id });
         Toast('success', '删除成功');
-        queryTopic({ setFirstTopic: menuId.ids[1] === topic.id });
+        queryTopic({
+          setFirstTopic: menuId.ids.some(item => String(item) === String(topic.id)),
+        });
       },
+    });
+  };
+
+  const renderTopicMenuItems = (
+    topics: Topic[],
+    moduleCode: number,
+    parentTrail: string[],
+  ): NonNullable<MenuProps['items']> => {
+    return topics.map(topic => {
+      const topicKey = `${topic.id}`;
+      const currentTrail = [...parentTrail, topicKey];
+      const hasChildren = Boolean(topic.children && topic.children.length > 0);
+      const labelNode = (
+        <div
+          className={styles.subjectItem}
+          onClick={e => {
+            if (hasChildren) {
+              e.stopPropagation();
+              setMenuId({ ids: currentTrail, isGroup: false });
+            }
+          }}
+        >
+          <Tooltip title={topic.name} placement='right'>
+            <span className={styles.topicName}>{topic.name}</span>
+          </Tooltip>
+          <span className={styles.subjectActions}>
+            <Tooltip title='新增下级议题'>
+              <PlusOutlined
+                className={styles.subjectBtn}
+                onClick={e => {
+                  e.stopPropagation();
+                  setTopicModalProps({
+                    open: true,
+                    moduleType: moduleCode,
+                    parentId: topic.id,
+                  });
+                }}
+              />
+            </Tooltip>
+            <Tooltip title='编辑议题'>
+              <EditOutlined
+                className={styles.subjectBtn}
+                onClick={e => {
+                  e.stopPropagation();
+                  setTopicModalProps({
+                    open: true,
+                    id: topic.id,
+                    moduleType: moduleCode,
+                  });
+                }}
+              />
+            </Tooltip>
+            <Tooltip title='删除议题'>
+              <DeleteOutlined
+                className={styles.subjectBtn}
+                onClick={e => {
+                  e.stopPropagation();
+                  onTopicDelete(topic);
+                }}
+              />
+            </Tooltip>
+          </span>
+        </div>
+      );
+
+      if (hasChildren) {
+        return {
+          key: topicKey,
+          label: labelNode,
+          children: renderTopicMenuItems(
+            topic.children || [],
+            moduleCode,
+            currentTrail,
+          ),
+        };
+      }
+
+      return {
+        key: topicKey,
+        label: labelNode,
+      };
     });
   };
 
@@ -239,28 +336,26 @@ const ESGIndicatorLib: FC = () => {
           {
             dataIndex: 'code',
             title: '指标编码',
-            width: 130,
+            width: 140,
             fixed: 'left',
             hideInSearch: true,
-            ellipsis: true,
           },
           {
             dataIndex: 'name',
             title: '指标名称',
-            width: 240,
+            width: 280,
             fixed: 'left',
-            ellipsis: true,
           },
           {
             dataIndex: 'topicIdStr',
             title: '所属议题',
+            width: 180,
             hideInSearch: true,
-            ellipsis: true,
           },
           {
             dataIndex: 'esgDimension',
             title: 'ESG维度',
-            width: 100,
+            width: 115,
             hideInSearch: true,
             render: (_, record) =>
               record.esgDimension ? (
@@ -275,16 +370,17 @@ const ESGIndicatorLib: FC = () => {
           {
             dataIndex: 'standardStr',
             title: '参考标准',
+            width: 260,
             valueType: 'select',
             fieldProps: {
               options: standardList,
               mode: 'multiple',
             },
-            ellipsis: true,
           },
           {
             dataIndex: 'indicatorType',
             title: '采集形态',
+            width: 110,
             valueType: 'select',
             fieldProps: {
               options: Object.values(INDICATOR_NATURE_TYPE).map(value => ({
@@ -292,14 +388,13 @@ const ESGIndicatorLib: FC = () => {
                 label: INDICATOR_NATURE_TYPE_LABEL[value],
               })),
             },
-            ellipsis: true,
             render: (_, record) =>
               INDICATOR_NATURE_TYPE_LABEL[record.indicatorType],
           },
           {
             dataIndex: 'nature',
             title: '指标性质',
-            width: 96,
+            width: 105,
             hideInSearch: true,
             render: (_, record) =>
               record.nature
@@ -309,20 +404,21 @@ const ESGIndicatorLib: FC = () => {
           {
             dataIndex: 'indicatorCategory',
             title: '指标类型',
-            width: 100,
+            width: 110,
             hideInSearch: true,
             render: (_, record) => record.indicatorCategory || '-',
           },
           {
             dataIndex: 'orderNum',
             title: '排序',
+            width: 80,
             hideInSearch: true,
           },
           {
             dataIndex: 'status',
             title: '状态',
+            width: 90,
             valueType: 'select',
-            ellipsis: true,
             fieldProps: {
               options: Object.values(INDICATOR_STATUS).map(value => ({
                 value,
@@ -334,22 +430,21 @@ const ESGIndicatorLib: FC = () => {
           {
             dataIndex: 'updateBy',
             title: '更新人',
+            width: 130,
             hideInSearch: true,
-            ellipsis: true,
           },
           {
             dataIndex: 'updateTime',
             title: '更新时间',
+            width: 175,
             hideInSearch: true,
-            ellipsis: true,
           },
           {
             dataIndex: 'operate',
-            width: 240,
+            width: 155,
             title: '操作',
             hideInSearch: true,
             fixed: 'right',
-            ellipsis: true,
             render: (_, indicator) => (
               <div className={styles.operateColumn}>
                 <Button
@@ -383,7 +478,7 @@ const ESGIndicatorLib: FC = () => {
           },
         ]}
         virtual
-        scroll={{ x: 1200, y: tableScrollY }}
+        scroll={{ x: 1930, y: tableScrollY }}
         tableRender={(_, dom, { table }) => {
           return (
             <div className={styles.tableContent}>
@@ -425,60 +520,25 @@ const ESGIndicatorLib: FC = () => {
                           }}
                         >
                           <span>{group.name}</span>
-                          <PlusOutlined
-                            className={styles.subjectBtn}
-                            onClick={e => {
-                              e.stopPropagation();
-                              setTopicModalProps({
-                                open: true,
-                                moduleType: group.code,
-                              });
-                            }}
-                          />
+                          <Tooltip title='新增下级议题'>
+                            <PlusOutlined
+                              className={styles.subjectBtn}
+                              onClick={e => {
+                                e.stopPropagation();
+                                setTopicModalProps({
+                                  open: true,
+                                  moduleType: group.code,
+                                });
+                              }}
+                            />
+                          </Tooltip>
                         </div>
                       ),
-                      children: group.topicList?.map(topic => {
-                        const { id, name, inSignificance, outSignificance } =
-                          topic;
-                        const topicId = `${id}`;
-                        return {
-                          key: topicId,
-                          label: (
-                            <div className={styles.subjectItem}>
-                              <Tooltip
-                                title={
-                                  <>
-                                    <div>{name}</div>
-                                    <div>内部重要性：{inSignificance}</div>
-                                    <div>外部重要性：{outSignificance}</div>
-                                  </>
-                                }
-                              >
-                                <span className={styles.topicName}>{name}</span>
-                              </Tooltip>
-                              <div>
-                                <EditOutlined
-                                  className={styles.subjectBtn}
-                                  onClick={e => {
-                                    e.stopPropagation();
-                                    setTopicModalProps({
-                                      open: true,
-                                      id,
-                                    });
-                                  }}
-                                />
-                                <DeleteOutlined
-                                  className={styles.subjectBtn}
-                                  onClick={e => {
-                                    e.stopPropagation();
-                                    onTopicDelete(topic);
-                                  }}
-                                />
-                              </div>
-                            </div>
-                          ),
-                        };
-                      }),
+                      children: renderTopicMenuItems(
+                        group.topicList || [],
+                        group.code,
+                        [groupId],
+                      ),
                     };
                   }),
                 ]}

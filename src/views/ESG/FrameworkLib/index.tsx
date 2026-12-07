@@ -160,7 +160,7 @@ const ESGFrameworkLib: FC = () => {
           </Button>,
         ]}
         tableLayout='fixed'
-        scroll={{ x: 1510, y: tableScrollY }}
+        scroll={{ x: 1434, y: tableScrollY }}
         columns={[
           {
             dataIndex: 'keyword',
@@ -239,13 +239,7 @@ const ESGFrameworkLib: FC = () => {
             title: '适用行业',
             width: 160,
             ellipsis: true,
-            valueType: 'select',
-            fieldProps: {
-              options: industryOptions,
-              placeholder: '全部',
-              showSearch: true,
-              optionFilterProp: 'label',
-            },
+            hideInSearch: true,
             render: (_, record) => {
               const label = resolveFrameworkIndustryLabel(
                 record.industry,
@@ -275,13 +269,6 @@ const ESGFrameworkLib: FC = () => {
             width: 76,
             hideInSearch: true,
             render: (_, record) => record.versionCount ?? 1,
-          },
-          {
-            dataIndex: 'totalIndicatorCount',
-            title: '指标数',
-            width: 76,
-            hideInSearch: true,
-            render: (_, record) => record.totalIndicatorCount ?? 0,
           },
           {
             dataIndex: 'frameOrder',
@@ -395,14 +382,12 @@ const ESGFrameworkLib: FC = () => {
           },
         ]}
         request={async params => {
-          const { current, pageSize, keyword, category, industry, status } =
-            params;
+          const { current, pageSize, keyword, category, status } = params;
           const { data } = await getFrameworkList({
             pageSize: pageSize ?? 10,
             pageNum: current ?? 1,
             keyword: keyword as string | undefined,
             category: category as string | undefined,
-            industry: industry as string | undefined,
             status:
               status !== undefined && status !== ''
                 ? Number(status)

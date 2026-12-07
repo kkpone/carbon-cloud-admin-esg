@@ -118,91 +118,82 @@ const createInitialState = (): IndicatorStoreState => {
   const topics: Topic[] = [
     {
       id: 101,
+      parentId: 0,
       name: '应对气候变化',
       moduleType: 1,
       orderNum: 1,
-      inSignificance: 4.8,
-      outSignificance: 4.9,
       updateTime: '2026-12-01 16:30:00',
       updateBy: 'ESG产品管理员',
     },
     {
       id: 102,
+      parentId: 0,
       name: '能源与资源利用',
       moduleType: 1,
       orderNum: 2,
-      inSignificance: 4.5,
-      outSignificance: 4.4,
       updateTime: '2026-12-01 16:30:00',
       updateBy: 'ESG产品管理员',
     },
     {
       id: 103,
+      parentId: 0,
       name: '污染物与废弃物管理',
       moduleType: 1,
       orderNum: 3,
-      inSignificance: 4.2,
-      outSignificance: 4.3,
       updateTime: '2026-12-01 16:30:00',
       updateBy: 'ESG产品管理员',
     },
     {
       id: 201,
+      parentId: 0,
       name: '员工雇佣与权益',
       moduleType: 2,
       orderNum: 1,
-      inSignificance: 4.6,
-      outSignificance: 4.5,
       updateTime: '2026-12-01 16:30:00',
       updateBy: 'ESG产品管理员',
     },
     {
       id: 202,
+      parentId: 0,
       name: '职业健康与安全',
       moduleType: 2,
       orderNum: 2,
-      inSignificance: 4.7,
-      outSignificance: 4.6,
       updateTime: '2026-12-01 16:30:00',
       updateBy: 'ESG产品管理员',
     },
     {
       id: 203,
+      parentId: 0,
       name: '可持续供应链',
       moduleType: 2,
       orderNum: 3,
-      inSignificance: 4.4,
-      outSignificance: 4.5,
       updateTime: '2026-12-01 16:30:00',
       updateBy: 'ESG产品管理员',
     },
     {
       id: 301,
+      parentId: 0,
       name: 'ESG治理架构',
       moduleType: 3,
       orderNum: 1,
-      inSignificance: 4.8,
-      outSignificance: 4.6,
       updateTime: '2026-12-01 16:30:00',
       updateBy: 'ESG产品管理员',
     },
     {
       id: 302,
+      parentId: 0,
       name: '商业道德与反腐败',
       moduleType: 3,
       orderNum: 2,
-      inSignificance: 4.7,
-      outSignificance: 4.7,
       updateTime: '2026-12-01 16:30:00',
       updateBy: 'ESG产品管理员',
     },
     {
       id: 401,
+      parentId: 0,
       name: '企业基础与通用信息',
       moduleType: 4,
       orderNum: 1,
-      inSignificance: 4.0,
-      outSignificance: 4.0,
       updateTime: '2026-12-01 16:30:00',
       updateBy: 'ESG产品管理员',
     },
@@ -424,15 +415,67 @@ export const normalizeTopicGroups = (rawGroups: TopicGroup[]): TopicGroup[] => {
   return result;
 };
 
+const buildTopicTree = (flatTopics: Topic[], moduleType: number): Topic[] => {
+  const items = flatTopics
+    .filter(t => Number(t.moduleType) === moduleType)
+    .map(t => ({
+      ...cloneDeep(t),
+      parentId: t.parentId || 0,
+      children: [] as Topic[],
+    }));
+  const byId = new Map<number, Topic>();
+  items.forEach(item => byId.set(item.id, item));
+
+  const roots: Topic[] = [];
+  items.forEach(item => {
+    if (item.parentId && byId.has(item.parentId)) {
+      const parent = byId.get(item.parentId);
+      parent?.children?.push(item);
+    } else {
+      roots.push(item);
+    }
+  });
+
+  const sortRecursive = (nodes: Topic[]) => {
+    nodes.sort((a, b) => (a.orderNum ?? 9999) - (b.orderNum ?? 9999));
+    nodes.forEach(n => {
+      if (n.children && n.children.length > 0) {
+        sortRecursive(n.children);
+      } else {
+        delete n.children;
+      }
+    });
+  };
+  sortRecursive(roots);
+  return roots;
+};
+
+const collectDescendantTopicIds = (
+  flatTopics: Topic[],
+  rootId: number,
+): Set<number> => {
+  const result = new Set<number>([rootId]);
+  const queue = [rootId];
+  while (queue.length > 0) {
+    const current = queue.shift();
+    for (let i = 0; i < flatTopics.length; i += 1) {
+      const item = flatTopics[i];
+      if (item.parentId === current && !result.has(item.id)) {
+        result.add(item.id);
+        queue.push(item.id);
+      }
+    }
+  }
+  return result;
+};
+
 export const mockIndicatorStore = {
   listTopicGroups(): TopicGroup[] {
     const state = loadState();
     const grouped = ESG_INDICATOR_GROUPS.map(g => ({
       code: g.code,
       name: g.name,
-      topicList: state.topics
-        .filter(t => Number(t.moduleType) === g.code)
-        .sort((a, b) => (a.orderNum || 0) - (b.orderNum || 0)),
+      topicList: buildTopicTree(state.topics, g.code),
     }));
     return cloneDeep(grouped);
   },
@@ -447,13 +490,22 @@ export const mockIndicatorStore = {
     const state = loadState();
     const id = state.nextTopicId;
     state.nextTopicId += 1;
+    const parentTopic = payload.parentId
+      ? state.topics.find(t => t.id === Number(payload.parentId))
+      : undefined;
+    const moduleType = Number(
+      parentTopic?.moduleType ?? payload.moduleType ?? 4,
+    );
     const topic: Topic = {
       id,
+      parentId: parentTopic ? parentTopic.id : 0,
       name: (payload.name || '').trim(),
-      moduleType: Number(payload.moduleType || 4),
-      orderNum: Number(payload.orderNum ?? 1),
-      inSignificance: Number(payload.inSignificance ?? 3),
-      outSignificance: Number(payload.outSignificance ?? 3),
+      showName: payload.showName?.trim() || '',
+      moduleType,
+      orderNum:
+        payload.orderNum !== undefined && payload.orderNum !== null
+          ? Number(payload.orderNum)
+          : undefined,
       updateTime: nowText(),
       updateBy: '当前操作人',
     };
@@ -468,15 +520,28 @@ export const mockIndicatorStore = {
     if (!target) {
       throw new Error('未找到对应议题');
     }
+    const nextModuleType = Number(payload.moduleType ?? target.moduleType);
     Object.assign(target, {
       ...payload,
-      moduleType: Number(payload.moduleType ?? target.moduleType),
+      moduleType: nextModuleType,
+      parentId:
+        payload.parentId !== undefined
+          ? Number(payload.parentId)
+          : target.parentId || 0,
       updateTime: nowText(),
       updateBy: '当前操作人',
+    });
+    const subtreeIds = collectDescendantTopicIds(state.topics, target.id);
+    state.topics.forEach(t => {
+      if (t.id !== target.id && subtreeIds.has(t.id)) {
+        t.moduleType = nextModuleType;
+      }
     });
     state.indicators.forEach(ind => {
       if (ind.topicId === target.id) {
         ind.topicIdStr = target.name;
+      }
+      if (subtreeIds.has(ind.topicId)) {
         ind.moduleType = target.moduleType;
       }
     });
@@ -486,8 +551,9 @@ export const mockIndicatorStore = {
 
   deleteTopic(id: number) {
     const state = loadState();
-    state.topics = state.topics.filter(t => t.id !== id);
-    state.indicators = state.indicators.filter(i => i.topicId !== id);
+    const subtreeIds = collectDescendantTopicIds(state.topics, id);
+    state.topics = state.topics.filter(t => !subtreeIds.has(t.id));
+    state.indicators = state.indicators.filter(i => !subtreeIds.has(i.topicId));
     saveState(state);
   },
 
@@ -509,7 +575,11 @@ export const mockIndicatorStore = {
       list = list.filter(i => Number(i.moduleType) === Number(params.moduleType));
     }
     if (params.topicId !== undefined && params.topicId !== '') {
-      list = list.filter(i => Number(i.topicId) === Number(params.topicId));
+      const subtreeIds = collectDescendantTopicIds(
+        state.topics,
+        Number(params.topicId),
+      );
+      list = list.filter(i => subtreeIds.has(Number(i.topicId)));
     }
     if (params.name?.trim()) {
       const kw = params.name.trim().toLowerCase();
@@ -555,10 +625,42 @@ export const mockIndicatorStore = {
 
   getIndicatorTreeOptions(): Indicator[] {
     const state = loadState();
+    const buildTopicOption = (
+      topic: Topic,
+      parentIds: number[],
+      level: number,
+    ): Indicator => {
+      const nextParentIds = [...parentIds, topic.id];
+      const childTopicNodes = (topic.children || []).map(child =>
+        buildTopicOption(child, nextParentIds, level + 1),
+      );
+      const leafIndicators = state.indicators
+        .filter(i => i.topicId === topic.id)
+        .map(i => cloneDeep(i));
+      return {
+        id: topic.id,
+        code: String(topic.id),
+        parentId: parentIds[parentIds.length - 1] || 0,
+        parentIds,
+        parentLevel: level - 1,
+        isLeaf: false,
+        level,
+        name: topic.name,
+        indicatorType: INDICATOR_NATURE_TYPE.ABSTRACT,
+        unitType: 1,
+        unit: [],
+        status: INDICATOR_STATUS.ENABLED,
+        standard: [],
+        description: '',
+        indicatorFormula: [],
+        indicatorString: '',
+        paramGroup: [],
+        children: [...childTopicNodes, ...leafIndicators],
+      };
+    };
+
     return ESG_INDICATOR_GROUPS.map(group => {
-      const groupTopics = state.topics
-        .filter(t => Number(t.moduleType) === group.code)
-        .sort((a, b) => (a.orderNum || 0) - (b.orderNum || 0));
+      const groupTopicTree = buildTopicTree(state.topics, group.code);
       return {
         id: group.code,
         code: String(group.code),
@@ -577,28 +679,9 @@ export const mockIndicatorStore = {
         indicatorFormula: [],
         indicatorString: '',
         paramGroup: [],
-        children: groupTopics.map(topic => ({
-          id: topic.id,
-          code: String(topic.id),
-          parentId: group.code,
-          parentIds: [group.code],
-          parentLevel: 1,
-          isLeaf: false,
-          level: 2,
-          name: topic.name,
-          indicatorType: INDICATOR_NATURE_TYPE.ABSTRACT,
-          unitType: 1,
-          unit: [],
-          status: INDICATOR_STATUS.ENABLED,
-          standard: [],
-          description: '',
-          indicatorFormula: [],
-          indicatorString: '',
-          paramGroup: [],
-          children: state.indicators
-            .filter(i => i.topicId === topic.id)
-            .map(i => cloneDeep(i)),
-        })),
+        children: groupTopicTree.map(topic =>
+          buildTopicOption(topic, [group.code], 2),
+        ),
       };
     });
   },
@@ -612,7 +695,12 @@ export const mockIndicatorStore = {
     const state = loadState();
     const parentIds = Array.isArray(payload.parentIds) ? payload.parentIds : [];
     const moduleType = Number(parentIds[0] || payload.moduleType || 1);
-    const topicId = Number(parentIds[1] || payload.topicId || 0);
+    const lastParentId =
+      parentIds.length > 1 ? Number(parentIds[parentIds.length - 1]) : 0;
+    const topicId =
+      lastParentId && state.topics.some(t => t.id === lastParentId)
+        ? lastParentId
+        : Number(parentIds[1] || payload.topicId || 0);
     const topic = state.topics.find(t => t.id === topicId);
 
     if (payload.id) {
