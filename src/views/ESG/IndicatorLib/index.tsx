@@ -338,43 +338,44 @@ const ESGIndicatorLib: FC = () => {
         pagination={false}
         loading={loading}
         tableLayout='fixed'
-        tableAlertRender={false}
         rowSelection={{
           selectedRowKeys,
           onChange: keys => setSelectedRowKeys(keys as number[]),
         }}
+        tableAlertRender={false}
+        options={false}
+        headerTitle='指标列表'
+        toolBarRender={() => [
+          ...(selectedRowKeys.length > 0
+            ? [
+                <Button
+                  key='batchDelete'
+                  danger
+                  icon={<DeleteOutlined />}
+                  onClick={onBatchDelete}
+                >
+                  批量删除（{selectedRowKeys.length}）
+                </Button>,
+              ]
+            : []),
+          <Button
+            key='add'
+            type='primary'
+            icon={<PlusOutlined />}
+            onClick={() => {
+              history.push({
+                pathname: RouteMaps.ESGIndicatorAdd,
+                search: `?parentIds=${menuId.ids}`,
+              });
+            }}
+          >
+            新增
+          </Button>,
+        ]}
         search={{
           labelWidth: 'auto',
           defaultCollapsed: false,
-          optionRender(searchConfig, props, dom) {
-            return [
-              ...dom,
-              ...(selectedRowKeys.length > 0
-                ? [
-                    <Button
-                      key='batchDelete'
-                      danger
-                      icon={<DeleteOutlined />}
-                      onClick={onBatchDelete}
-                    >
-                      批量删除（{selectedRowKeys.length}）
-                    </Button>,
-                  ]
-                : []),
-              <Button
-                key='add'
-                type='primary'
-                onClick={() => {
-                  history.push({
-                    pathname: RouteMaps.ESGIndicatorAdd,
-                    search: `?parentIds=${menuId.ids}`,
-                  });
-                }}
-              >
-                新增
-              </Button>,
-            ];
-          },
+          collapseRender: false,
         }}
         columns={[
           {
