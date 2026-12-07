@@ -344,34 +344,6 @@ const ESGIndicatorLib: FC = () => {
         }}
         tableAlertRender={false}
         options={false}
-        headerTitle='指标列表'
-        toolBarRender={() => [
-          ...(selectedRowKeys.length > 0
-            ? [
-                <Button
-                  key='batchDelete'
-                  danger
-                  icon={<DeleteOutlined />}
-                  onClick={onBatchDelete}
-                >
-                  批量删除（{selectedRowKeys.length}）
-                </Button>,
-              ]
-            : []),
-          <Button
-            key='add'
-            type='primary'
-            icon={<PlusOutlined />}
-            onClick={() => {
-              history.push({
-                pathname: RouteMaps.ESGIndicatorAdd,
-                search: `?parentIds=${menuId.ids}`,
-              });
-            }}
-          >
-            新增
-          </Button>,
-        ]}
         search={{
           labelWidth: 'auto',
           defaultCollapsed: false,
@@ -530,8 +502,35 @@ const ESGIndicatorLib: FC = () => {
         scroll={{ x: 2040, y: tableScrollY }}
         tableRender={(_, dom, { table }) => {
           return (
-            <div className={styles.tableContent}>
-              <Menu
+            <div className={styles.tableSection}>
+              <div className={styles.tableToolbar}>
+                <span className={styles.tableToolbarTitle}>指标列表</span>
+                <div className={styles.tableToolbarActions}>
+                  {selectedRowKeys.length > 0 && (
+                    <Button
+                      danger
+                      icon={<DeleteOutlined />}
+                      onClick={onBatchDelete}
+                    >
+                      批量删除（{selectedRowKeys.length}）
+                    </Button>
+                  )}
+                  <Button
+                    type='primary'
+                    icon={<PlusOutlined />}
+                    onClick={() => {
+                      history.push({
+                        pathname: RouteMaps.ESGIndicatorAdd,
+                        search: `?parentIds=${menuId.ids}`,
+                      });
+                    }}
+                  >
+                    新增
+                  </Button>
+                </div>
+              </div>
+              <div className={styles.tableContent}>
+                <Menu
                 rootClassName={styles.subjectMenu}
                 openKeys={openGroupKeys}
                 onOpenChange={keys => setOpenGroupKeys(keys as string[])}
@@ -596,6 +595,7 @@ const ESGIndicatorLib: FC = () => {
                 }}
               />
               {table}
+            </div>
             </div>
           );
         }}

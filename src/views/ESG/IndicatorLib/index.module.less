@@ -45,8 +45,37 @@
   }
 }
 
+.tableSection {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background: #fff;
+  border-radius: 6px;
+  padding: 12px 16px 0;
+}
+
+.tableToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  flex: 0 0 auto;
+}
+
+.tableToolbarTitle {
+  font-size: 16px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.88);
+}
+
+.tableToolbarActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .tableContent {
-  margin-top: 8px;
   display: flex;
   flex: 1;
   min-height: 0;
