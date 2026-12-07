@@ -30,10 +30,10 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
         with:
-          version: 9
+          version: 10
 
       - name: Install dependencies
-        run: HUSKY=0 pnpm install --no-frozen-lockfile --ignore-scripts --config.registry=https://registry.npmjs.org
+        run: HUSKY=0 pnpm install --no-frozen-lockfile --config.registry=https://registry.npmjs.org
 
       - name: Build static site
         env:
